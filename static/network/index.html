@@ -13,10 +13,10 @@
       --canvas: #f5f9fb;
       --line: #c8d7e0;
       --accent: #174e75;
+      --apps: #168f87;
       --experience: #174e75;
       --education: #76548f;
-      --research: #168f87;
-      --output: #c65a4b;
+      --papers: #c65a4b;
     }
 
     * { box-sizing: border-box; }
@@ -140,7 +140,7 @@
     <div class="canvas-wrap">
       <svg id="network" viewBox="0 0 1000 500" role="img" aria-labelledby="network-title network-desc">
         <title id="network-title">Albert Fradera Sola's interactive career network</title>
-        <desc id="network-desc">A timeline connecting education, research positions, research themes, and selected outputs.</desc>
+        <desc id="network-desc">A timeline connecting Shiny apps, experience, education, and papers.</desc>
         <g id="camera">
           <g id="axes"></g>
           <g id="edges"></g>
@@ -152,47 +152,57 @@
     <section class="details" aria-live="polite">
       <div>
         <h2 id="detail-title">Explore the network</h2>
-        <p class="meta" id="detail-meta">2009–present · education, research, and outputs</p>
+        <p class="meta" id="detail-meta">2009–present · Shiny apps, experience, education, and papers</p>
       </div>
-      <p class="description" id="detail-description">Choose a node to see how a position, project, or publication fits into the wider research trajectory. Connected nodes are highlighted automatically.</p>
+      <p class="description" id="detail-description">Choose a node to see how an app, position, degree, or paper fits into the wider career trajectory. Connected nodes are highlighted automatically.</p>
     </section>
   </main>
 
   <script>
     (() => {
       const categories = {
-        Experience: { color: "#174e75", lane: 125 },
-        Education: { color: "#76548f", lane: 225 },
-        Research: { color: "#168f87", lane: 325 },
-        Output: { color: "#c65a4b", lane: 425 }
+        "Shiny apps": { color: "#168f87", lane: 110 },
+        Experience: { color: "#174e75", lane: 210 },
+        Education: { color: "#76548f", lane: 310 },
+        Papers: { color: "#c65a4b", lane: 420 }
       };
 
       const nodes = [
-        { id: "bsc", label: "BSc Biochemistry", category: "Education", year: 2012.5, years: "2009–2016", title: "BSc in Biochemistry", description: "University of Barcelona, with a foundation in molecular biology, biochemistry, and experimental research." },
-        { id: "msc", label: "MSc Omics", category: "Education", year: 2016.5, years: "2016–2017", title: "MSc in Omics Data Analysis", description: "Training in statistical genomics and computational analysis, including a framework for comparing RNA-seq differential-expression methods." },
-        { id: "phd", label: "PhD Bioinformatics", category: "Education", year: 2020.5, years: "2018–2024", title: "PhD in Bioinformatics & Molecular Biology", description: "Quantitative mass-spectrometry proteomics and network biology applied to RNA–protein interactions." },
+        { id: "rine-app", label: "RINE explorer", category: "Shiny apps", year: 2023, years: "2023", title: "RBP interaction network explorer", description: "An R Shiny application for exploring protein–protein and RNA-dependent interactions across RNA-binding proteins." },
+        { id: "cv-app", label: "Interactive CV", category: "Shiny apps", year: 2023.3, years: "2023–present", title: "Interactive CV network", description: "A data-driven view connecting CV entries through shared years and career progression." },
         { id: "msc-research", label: "MSc research", category: "Experience", year: 2017, years: "2017", title: "MSc Researcher · Aberystwyth University", description: "Developed a scoring framework to assess differential-expression results from multiple RNA-seq methods." },
         { id: "assistant", label: "Research assistant", category: "Experience", year: 2018, years: "2018", title: "Research Assistant · IMB", description: "Genomics data management, integration, analysis, and visualization." },
         { id: "imb", label: "PhD researcher", category: "Experience", year: 2020.5, years: "2018–2023", title: "PhD Researcher · Institute of Molecular Biology", description: "Developed proteomics and network approaches to characterize RNA-binding protein interactions and infer protein function." },
         { id: "fli", label: "Postdoc · FLI", category: "Experience", year: 2024, years: "2023–2025", title: "Bioinformatician & Postdoctoral Researcher · FLI", description: "Analysed longitudinal proteomics studies across host–pathogen interactions and DNA-damage responses." },
         { id: "dkfz", label: "Postdoc · DKFZ", category: "Experience", year: 2025.7, years: "2025–present", title: "Bioinformatician & Postdoctoral Researcher · DKFZ", description: "Leads computational multi-omics analysis of a deeply characterized lung adenocarcinoma cohort." },
-        { id: "rnaseq", label: "RNA-seq scoring", category: "Research", year: 2017, years: "2017", title: "RNA-seq method assessment", description: "A unified scoring approach for comparing results from DESeq2, edgeR, and limma–voom." },
-        { id: "rbp", label: "RBP networks", category: "Research", year: 2021, years: "2018–2023", title: "RNA-binding protein interaction networks", description: "Quantitative interaction proteomics and functional network analysis across RNA-associated pathways." },
-        { id: "terra", label: "TERRA proteomics", category: "Research", year: 2020, years: "2018–2020", title: "TERRA-interacting proteins", description: "Proteomic analysis of telomeric repeat-containing RNA interaction partners across mouse and human systems." },
-        { id: "infection", label: "Host–pathogen omics", category: "Research", year: 2024, years: "2023–2025", title: "Host–pathogen and longitudinal proteomics", description: "Reproducible analysis of paired proteome and transcriptome measurements in infection models." },
-        { id: "lung", label: "Cancer multi-omics", category: "Research", year: 2025.7, years: "2025–present", title: "Lung adenocarcinoma multi-omics", description: "Integration of tissue, plasma, proteomic, phosphoproteomic, and clinical measurements." },
-        { id: "ryegrass-paper", label: "RNA-seq publication", category: "Output", year: 2019, years: "2019", title: "Differential-expression benchmarking", description: "Lead-author work evaluating shared and method-specific RNA-seq differential-expression results." },
-        { id: "terra-paper", label: "TERRA paper", category: "Output", year: 2020, years: "2020", title: "TERRA interaction proteomics", description: "Collaborative publication identifying conserved TERRA-interacting proteins." },
-        { id: "rbp-paper", label: "RBP interactome", category: "Output", year: 2023, years: "2023", title: "Interactive RBP interactome resource", description: "Lead-author study and community resource for protein–protein and RNA-dependent interactions across RNA-binding proteins." }
+        { id: "bsc", label: "BSc Biochemistry", category: "Education", year: 2012.5, years: "2009–2016", title: "BSc in Biochemistry", description: "University of Barcelona, with a foundation in molecular biology, biochemistry, and experimental research." },
+        { id: "msc", label: "MSc Omics", category: "Education", year: 2016.5, years: "2016–2017", title: "MSc in Omics Data Analysis", description: "Training in statistical genomics and computational analysis, including a framework for comparing RNA-seq differential-expression methods." },
+        { id: "phd", label: "PhD Bioinformatics", category: "Education", year: 2020.5, years: "2018–2024", title: "PhD in Bioinformatics & Molecular Biology", description: "Quantitative mass-spectrometry proteomics and network biology applied to RNA–protein interactions." },
+        { id: "ryegrass-paper", label: "RNA-seq methods", category: "Papers", year: 2019, years: "2019", title: "Differential gene expression under water stress in perennial ryegrass", description: "Lead-author work evaluating shared and method-specific RNA-seq differential-expression results." },
+        { id: "terra-paper", label: "TERRA", category: "Papers", year: 2020, years: "2020", title: "PAR-TERRA and telomeric repeat-containing RNA", description: "Collaborative proteomics work identifying conserved TERRA-interacting proteins." },
+        { id: "tebp-paper", label: "TEBP complex", category: "Papers", year: 2021, years: "2021", title: "TEBP-1 and TEBP-2 form a telomeric complex with POT-1", description: "Quantitative proteomics and functional characterization of a telomeric protein complex in C. elegans." },
+        { id: "tap110-paper", label: "TAP110", category: "Papers", year: 2021.25, years: "2021", title: "TAP110 in mitochondrial genome segregation", description: "Characterization of a kDNA-proximal factor involved in mitochondrial genome segregation in Trypanosoma brucei." },
+        { id: "swr1-paper", label: "SWR1-like complex", category: "Papers", year: 2022, years: "2022", title: "A novel SNF2 ATPase complex in Trypanosoma brucei", description: "A collaborative study of H2A.Z-mediated chromatin remodelling and transcriptional regulation." },
+        { id: "rbp-paper", label: "RBP interactome", category: "Papers", year: 2023, years: "2023", title: "RNA-dependent interactome allows network-based assignment of RBP function", description: "Lead-author study and community resource for protein–protein and RNA-dependent interactions across RNA-binding proteins." },
+        { id: "ddr-paper", label: "DNA repair", category: "Papers", year: 2023.15, years: "2023", title: "DNA damage repair proteins across the Tree of Life", description: "Comparative quantitative proteomics connecting conserved and previously uncharacterized proteins to DNA repair." },
+        { id: "kdna-paper", label: "kDNA anchoring", category: "Papers", year: 2023.3, years: "2023", title: "Novel proteins involved in mitochondrial DNA anchoring", description: "Proteomics and functional analysis of proteins connecting kinetoplast DNA to its segregation machinery." },
+        { id: "znf-paper", label: "ZNF524", category: "Papers", year: 2023.45, years: "2023", title: "ZNF524 supports telomere integrity", description: "Collaborative work identifying a direct telomere-binding protein involved in maintaining telomere integrity." },
+        { id: "zbtb-paper", label: "Zbtb48", category: "Papers", year: 2025, years: "2025", title: "Zbtb48 regulates Mtfp1 expression in zebrafish", description: "Collaborative multi-omics work on transcriptional regulation and mitochondrial dynamics." },
+        { id: "leishmania-paper", label: "Leishmania", category: "Papers", year: 2026, years: "2026", title: "Proteomics of infected macrophages", description: "Quantitative host–pathogen proteomics revealing candidate Leishmania virulence factors." },
+        { id: "tetrahymena-paper", label: "DNA response", category: "Papers", year: 2026.15, years: "2026", title: "A systems view on DNA damage response kinetics", description: "A systems-level analysis integrating molecular measurements across a DNA-damage response time course." }
       ];
 
       const edges = [
         ["bsc", "msc", "sequence"], ["msc", "phd", "sequence"],
         ["msc-research", "assistant", "sequence"], ["assistant", "imb", "sequence"], ["imb", "fli", "sequence"], ["fli", "dkfz", "sequence"],
-        ["msc", "msc-research", "related"], ["msc-research", "rnaseq", "related"], ["rnaseq", "ryegrass-paper", "related"],
-        ["phd", "imb", "related"], ["imb", "rbp", "related"], ["imb", "terra", "related"],
-        ["terra", "terra-paper", "related"], ["rbp", "rbp-paper", "related"],
-        ["fli", "infection", "related"], ["dkfz", "lung", "related"]
+        ["msc", "msc-research", "related"], ["phd", "imb", "related"],
+        ["rine-app", "imb", "related"], ["rine-app", "rbp-paper", "related"], ["cv-app", "fli", "related"],
+        ["ryegrass-paper", "msc-research", "related"], ["terra-paper", "imb", "related"],
+        ["tebp-paper", "imb", "related"], ["tap110-paper", "imb", "related"], ["swr1-paper", "imb", "related"],
+        ["rbp-paper", "imb", "related"], ["ddr-paper", "imb", "related"], ["kdna-paper", "imb", "related"], ["znf-paper", "imb", "related"],
+        ["rbp-paper", "fli", "related"], ["ddr-paper", "fli", "related"], ["kdna-paper", "fli", "related"], ["znf-paper", "fli", "related"],
+        ["zbtb-paper", "fli", "related"], ["zbtb-paper", "dkfz", "related"],
+        ["leishmania-paper", "dkfz", "related"], ["tetrahymena-paper", "dkfz", "related"]
       ].map(([source, target, type]) => ({ source, target, type }));
 
       const svg = document.querySelector("#network");
@@ -207,10 +217,25 @@
       const ns = "http://www.w3.org/2000/svg";
 
       const yearX = year => 90 + ((year - 2009) / (2026 - 2009)) * 830;
-      nodes.forEach((node, index) => {
-        node.x = yearX(node.year);
-        node.y = categories[node.category].lane + ((index % 3) - 1) * 12;
-      });
+      const laneOffsets = {
+        "Shiny apps": [-12, 12],
+        Experience: [-16, 0, 16],
+        Education: [-14, 0, 14],
+        Papers: [-32, -16, 0, 16, 32]
+      };
+
+      function resetNodePositions() {
+        const categoryCounts = {};
+        nodes.forEach(node => {
+          const index = categoryCounts[node.category] || 0;
+          const offsets = laneOffsets[node.category];
+          node.x = yearX(node.year);
+          node.y = categories[node.category].lane + offsets[index % offsets.length];
+          categoryCounts[node.category] = index + 1;
+        });
+      }
+
+      resetNodePositions();
 
       function svgEl(name, attributes = {}) {
         const el = document.createElementNS(ns, name);
@@ -266,7 +291,8 @@
           const group = svgEl("g", { class: "node", tabindex: "0", role: "button", "aria-label": `${node.title}, ${node.years}` });
           group.dataset.id = node.id;
           const circle = svgEl("circle", { r: 10, fill: categories[node.category].color });
-          const label = svgEl("text", { x: 16, y: 4 });
+          const alignLeft = node.year >= 2025.4;
+          const label = svgEl("text", { x: alignLeft ? -16 : 16, y: 4, "text-anchor": alignLeft ? "end" : "start" });
           label.textContent = node.label;
           group.append(circle, label);
           group.addEventListener("click", event => { event.stopPropagation(); selectNode(node.id); });
@@ -319,8 +345,8 @@
 
       function showDefaultDetails() {
         document.querySelector("#detail-title").textContent = "Explore the network";
-        document.querySelector("#detail-meta").textContent = "2009–present · education, research, and outputs";
-        document.querySelector("#detail-description").textContent = "Choose a node to see how a position, project, or publication fits into the wider research trajectory. Connected nodes are highlighted automatically.";
+        document.querySelector("#detail-meta").textContent = "2009–present · Shiny apps, experience, education, and papers";
+        document.querySelector("#detail-description").textContent = "Choose a node to see how an app, position, degree, or paper fits into the wider career trajectory. Connected nodes are highlighted automatically.";
       }
 
       function startNodeDrag(event, node) {
@@ -384,7 +410,7 @@
 
       document.querySelector("#reset").addEventListener("click", () => {
         state.scale = 1; state.x = 0; state.y = 0; state.selected = null;
-        nodes.forEach((node, index) => { node.x = yearX(node.year); node.y = categories[node.category].lane + ((index % 3) - 1) * 12; });
+        resetNodePositions();
         Object.keys(categories).forEach(name => activeCategories.add(name));
         filters.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", "true"));
         update(); showDefaultDetails();

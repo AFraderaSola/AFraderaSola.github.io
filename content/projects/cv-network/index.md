@@ -1,15 +1,15 @@
 ---
 title: A career as a network
 date: 2023-02-15
-summary: An interactive visualization connecting education, research positions, publications, and projects through time.
+summary: An interactive visualization connecting Shiny apps, experience, education, and papers through time.
 tags:
   - Data visualization
   - R
   - Network analysis
 ---
 
-This project turns structured CV entries into a network in which education, positions,
-publications, and projects are connected through time and subject. It was inspired by the
+This project turns structured CV entries into a network in which Shiny apps, experience,
+education, and papers are connected through time and subject. It was inspired by the
 `datadrivencv` approach to maintaining a CV from reusable data rather than editing each
 output independently.
 

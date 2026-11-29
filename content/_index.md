@@ -47,10 +47,10 @@ sections:
     id: network
     content:
       title: A career in connected data
-      subtitle: Explore how training, research positions, publications, and projects overlap through time
+      subtitle: Explore how Shiny apps, experience, education, and papers overlap through time
       text: |-
         The interactive network below is generated from the same structured ideas that underpin
-        my CV. Select a node to inspect it, filter the view by category, or drag and zoom to explore
+        my CV. Select a node to inspect it, filter the view by layer, or drag and zoom to explore
         the connections. Solid links trace progression; lighter links connect related work.
 
         <iframe class="career-network-frame" src="/network/" title="Interactive career network for Albert Fradera Sola" loading="lazy"></iframe>
