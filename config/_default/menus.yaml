@@ -5,6 +5,9 @@ main:
   - name: Research
     url: /#research
     weight: 20
+  - name: Dashboards
+    url: /#dashboards
+    weight: 22
   - name: Network
     url: /#network
     weight: 25

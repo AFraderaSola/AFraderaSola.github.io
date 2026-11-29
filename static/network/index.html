@@ -119,6 +119,8 @@
     .details h2 { margin: 0; font-size: 17px; line-height: 1.3; }
     .details .meta { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
     .details .description { margin: 0; align-self: center; color: #385164; font-size: 14px; line-height: 1.55; text-align: justify; }
+    #detail-link { display: inline-flex; margin-top: 10px; color: var(--accent); font-size: 13px; font-weight: 750; text-decoration: none; }
+    #detail-link:hover, #detail-link:focus-visible { text-decoration: underline; outline: none; }
 
     @media (max-width: 680px) {
       body { padding: 12px; }
@@ -153,6 +155,7 @@
       <div>
         <h2 id="detail-title">Explore the network</h2>
         <p class="meta" id="detail-meta">2009–present · Shiny apps, experience, education, and papers</p>
+        <a id="detail-link" href="#" target="_blank" rel="noopener" hidden>Open dashboard</a>
       </div>
       <p class="description" id="detail-description">Choose a node to see how an app, position, degree, or paper fits into the wider career trajectory. Connected nodes are highlighted automatically.</p>
     </section>
@@ -168,8 +171,9 @@
       };
 
       const nodes = [
-        { id: "rine-app", label: "RINE explorer", category: "Shiny apps", year: 2023, years: "2023", title: "RBP interaction network explorer", description: "An R Shiny application for exploring protein–protein and RNA-dependent interactions across RNA-binding proteins." },
-        { id: "cv-app", label: "Interactive CV", category: "Shiny apps", year: 2023.3, years: "2023–present", title: "Interactive CV network", description: "A data-driven view connecting CV entries through shared years and career progression." },
+        { id: "rine-app", label: "RINE explorer", category: "Shiny apps", year: 2023, years: "2023–present", title: "RBP interaction network explorer", description: "Explore protein–protein and RNA-dependent interaction networks for RNA-binding proteins.", url: "https://butterlab.imb-mainz.de/RINE/" },
+        { id: "leishmania-app", label: "Leishmania Infectome", category: "Shiny apps", year: 2025, years: "2023–present", title: "Leishmania Infectome dashboard", description: "Explore longitudinal host and parasite proteomes across three Leishmania species, time points, and analysis views.", url: "https://butterlab.imb-mainz.de/LInfDB/" },
+        { id: "tetrahymena-app", label: "Tetrahymena DDR", category: "Shiny apps", year: 2025.3, years: "2023–present", title: "Tetrahymena DNA-damage response dashboard", description: "Explore paired transcriptomic and proteomic response kinetics across genotoxic treatments and time points.", url: "https://butterlab.imb-mainz.de/TtDDR/" },
         { id: "msc-research", label: "MSc research", category: "Experience", year: 2017, years: "2017", title: "MSc Researcher · Aberystwyth University", description: "Developed a scoring framework to assess differential-expression results from multiple RNA-seq methods." },
         { id: "assistant", label: "Research assistant", category: "Experience", year: 2018, years: "2018", title: "Research Assistant · IMB", description: "Genomics data management, integration, analysis, and visualization." },
         { id: "imb", label: "PhD researcher", category: "Experience", year: 2020.5, years: "2018–2023", title: "PhD Researcher · Institute of Molecular Biology", description: "Developed proteomics and network approaches to characterize RNA-binding protein interactions and infer protein function." },
@@ -196,7 +200,9 @@
         ["bsc", "msc", "sequence"], ["msc", "phd", "sequence"],
         ["msc-research", "assistant", "sequence"], ["assistant", "imb", "sequence"], ["imb", "fli", "sequence"], ["fli", "dkfz", "sequence"],
         ["msc", "msc-research", "related"], ["phd", "imb", "related"],
-        ["rine-app", "imb", "related"], ["rine-app", "rbp-paper", "related"], ["cv-app", "fli", "related"],
+        ["rine-app", "imb", "related"], ["rine-app", "rbp-paper", "related"],
+        ["leishmania-app", "fli", "related"], ["leishmania-app", "leishmania-paper", "related"],
+        ["tetrahymena-app", "fli", "related"], ["tetrahymena-app", "tetrahymena-paper", "related"],
         ["ryegrass-paper", "msc-research", "related"], ["terra-paper", "imb", "related"],
         ["tebp-paper", "imb", "related"], ["tap110-paper", "imb", "related"], ["swr1-paper", "imb", "related"],
         ["rbp-paper", "imb", "related"], ["ddr-paper", "imb", "related"], ["kdna-paper", "imb", "related"], ["znf-paper", "imb", "related"],
@@ -218,7 +224,7 @@
 
       const yearX = year => 90 + ((year - 2009) / (2026 - 2009)) * 830;
       const laneOffsets = {
-        "Shiny apps": [-12, 12],
+        "Shiny apps": [-18, 0, 18],
         Experience: [-16, 0, 16],
         Education: [-14, 0, 14],
         Papers: [-32, -16, 0, 16, 32]
@@ -341,12 +347,16 @@
         document.querySelector("#detail-title").textContent = node.title;
         document.querySelector("#detail-meta").textContent = `${node.years} · ${node.category}`;
         document.querySelector("#detail-description").textContent = node.description;
+        const detailLink = document.querySelector("#detail-link");
+        detailLink.hidden = !node.url;
+        if (node.url) detailLink.href = node.url;
       }
 
       function showDefaultDetails() {
         document.querySelector("#detail-title").textContent = "Explore the network";
         document.querySelector("#detail-meta").textContent = "2009–present · Shiny apps, experience, education, and papers";
         document.querySelector("#detail-description").textContent = "Choose a node to see how an app, position, degree, or paper fits into the wider career trajectory. Connected nodes are highlighted automatically.";
+        document.querySelector("#detail-link").hidden = true;
       }
 
       function startNodeDrag(event, node) {
