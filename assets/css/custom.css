@@ -7,11 +7,217 @@
   hyphens: auto;
 }
 
+/* Keep About concise; education remains available on Experience & Skills. */
+#section-resume-biography-3 .md\:col-span-8 {
+  display: flex;
+  flex-direction: column;
+}
+
+#section-resume-biography-3 .md\:col-span-8 > div:nth-child(1) {
+  order: 1;
+}
+
+#section-resume-biography-3 .md\:col-span-8 > div:nth-child(2) {
+  order: 3;
+}
+
+#section-resume-biography-3 .md\:col-span-8 > div:nth-child(3) {
+  display: none;
+}
+
+#section-resume-biography-3 .md\:col-span-8 > div:nth-child(4) {
+  order: 2;
+  margin-bottom: 4rem;
+}
+
+/* Give the embedded Research subsection the same visual cue as native profile fields. */
+#research {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+#research::before {
+  width: 1.45rem;
+  height: 1.45rem;
+  flex: 0 0 1.45rem;
+  background: currentColor;
+  content: '';
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6.1L5.2 17a2.4 2.4 0 0 0 2.05 3.65h9.5A2.4 2.4 0 0 0 18.8 17L14 9.1V3'/%3E%3Cpath d='M7.4 14h9.2'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6.1L5.2 17a2.4 2.4 0 0 0 2.05 3.65h9.5A2.4 2.4 0 0 0 18.8 17L14 9.1V3'/%3E%3Cpath d='M7.4 14h9.2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.recruiter-strengths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 1.5rem;
+}
+
+.recruiter-strength {
+  padding: 1.25rem;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--hb-color-background, #fff) 97%, #168f87 3%);
+}
+
+.recruiter-strength > span,
+.case-study-kicker,
+.contact-label {
+  color: #168f87;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.recruiter-strength h4 {
+  margin: 0.45rem 0 0.55rem;
+  font-size: 1.05rem;
+}
+
+.recruiter-strength p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.recruiter-actions,
+.contact-actions,
+.case-study-links,
+.work-archive-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.primary-action,
+.secondary-action,
+.case-study-card a,
+.work-archive-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.65rem;
+  padding: 0.62rem 1rem;
+  border-radius: 999px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.primary-action,
+.case-study-card > a,
+.case-study-links a:first-child {
+  background: #174e75;
+  color: #fff;
+}
+
+.secondary-action,
+.case-study-links a:not(:first-child),
+.work-archive-links a {
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  color: inherit;
+}
+
+.primary-action:hover,
+.primary-action:focus-visible,
+.case-study-card > a:hover,
+.case-study-card > a:focus-visible,
+.case-study-links a:first-child:hover,
+.case-study-links a:first-child:focus-visible {
+  background: #0f3b5c;
+}
+
+.secondary-action:hover,
+.secondary-action:focus-visible,
+.case-study-links a:not(:first-child):hover,
+.case-study-links a:not(:first-child):focus-visible,
+.work-archive-links a:hover,
+.work-archive-links a:focus-visible {
+  border-color: #168f87;
+  color: #168f87;
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 2.25rem 0 1.5rem;
+}
+
+.case-study-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.55rem;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--hb-color-background, #fff) 98%, #174e75 2%);
+  box-shadow: 0 18px 45px -40px rgba(18, 54, 78, 0.72);
+}
+
+.case-study-featured {
+  border-top: 4px solid #168f87;
+}
+
+.case-study-card h3 {
+  margin: 0.55rem 0 0.9rem;
+  font-size: 1.35rem;
+}
+
+.case-study-card p {
+  margin: 0 0 0.85rem;
+  line-height: 1.62;
+}
+
+.case-study-card > a,
+.case-study-links {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.case-study-links a {
+  font-size: 0.9rem;
+}
+
+.work-archive-links {
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 0.8fr);
+  gap: 2rem;
+  align-items: center;
+  margin-top: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 1.15rem;
+  background: color-mix(in srgb, var(--hb-color-background, #fff) 96%, #168f87 4%);
+}
+
+.contact-panel h3 {
+  margin: 0.45rem 0 0.75rem;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.contact-panel p {
+  margin: 0;
+}
+
+.contact-actions {
+  justify-content: flex-end;
+}
+
 .career-network-frame {
   display: block;
-  width: 100%;
-  min-height: 640px;
+  position: relative;
+  left: 50%;
+  width: min(1200px, calc(100vw - 3rem));
+  max-width: none;
+  min-height: 780px;
   margin: 2rem 0 0.75rem;
+  transform: translateX(-50%);
   border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   border-radius: 1rem;
   background: #f7fafc;
@@ -105,11 +311,22 @@
 }
 
 @media (max-width: 720px) {
+  .recruiter-strengths,
+  .case-study-grid,
+  .contact-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-actions {
+    justify-content: flex-start;
+  }
+
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
 
   .career-network-frame {
-    min-height: 700px;
+    width: calc(100vw - 1.25rem);
+    min-height: 780px;
   }
 }

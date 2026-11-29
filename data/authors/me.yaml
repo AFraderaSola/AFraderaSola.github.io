@@ -12,11 +12,8 @@ postnominals:
   - PhD
 role: Computational Proteomics Scientist
 bio: |
-  Postdoctoral bioinformatician specializing in computational proteomics and
-  phosphoproteomics, with broader experience in transcriptomics, regulatory
-  genomics, and multi-omics integration. I develop reproducible workflows that
-  connect molecular measurements with biological and clinically relevant
-  interpretation.
+  Computational proteomics scientist combining quantitative omics, statistical
+  analysis, and reproducible software to turn complex datasets into biological insight.
 
 affiliations:
   - name: German Cancer Research Center (DKFZ)
@@ -52,7 +49,7 @@ education:
     institution: Johannes Gutenberg University Mainz
     start: 2018-11-01
     end: 2024-01-31
-    summary: Quantitative mass-spectrometry-based proteomics to investigate RNA-protein interactions.
+    summary: Quantitative mass-spectrometry-based proteomics to investigate RNA–protein interactions.
   - degree: MSc in Omics Data Analysis
     institution: University of Vic
     start: 2016-09-01
@@ -68,30 +65,31 @@ experience:
     start: 2025-07-01
     summary: |
       Lead the computational analysis of a deeply characterized lung adenocarcinoma
-      cohort spanning tumour, patient-matched adjacent tumour-free tissue, and plasma.
-      Integrate proteomic, phosphoproteomic, and clinical data; develop reusable,
-      version-controlled workflows; and work closely with clinical and experimental teams.
+      cohort spanning tumour, patient-matched adjacent tissue, and plasma. Integrate
+      proteomic, phosphoproteomic, and clinical data in reusable, version-controlled
+      workflows, and translate results with clinical and experimental collaborators.
   - role: Bioinformatician & Postdoctoral Researcher
     org: Friedrich-Loeffler-Institut
     start: 2023-04-01
     end: 2025-06-30
     summary: |
-      Analysed longitudinal quantitative proteomics studies across host-pathogen
-      interactions and DNA-damage responses. Developed analysis software, curated
-      data resources, and integrated more than 250 paired proteome and transcriptome measurements.
+      Analysed longitudinal proteomic and transcriptomic studies of host–pathogen
+      interactions and DNA-damage responses. Developed analysis software, curated data
+      resources, and interactive dashboards that opened complex time-course datasets to
+      broader exploration.
   - role: PhD Researcher
     org: Institute of Molecular Biology (IMB)
     start: 2018-11-01
     end: 2023-03-31
     summary: |
       Developed quantitative proteomics and network-biology approaches to characterize
-      RNA-binding protein interactions and infer protein function. Built reproducible
-      R workflows and an interactive resource for proteomic interaction networks.
+      RNA-binding protein interactions and infer protein function. Built reproducible R
+      workflows and an interactive resource for exploring proteomic interaction networks.
   - role: Research Assistant
     org: Institute of Molecular Biology (IMB)
     start: 2018-02-01
     end: 2018-09-30
-    summary: Genomics data management, analysis, integration, and visualization.
+    summary: Managed, integrated, analysed, and visualized genomics data for collaborative research.
   - role: MSc Researcher
     org: Aberystwyth University
     start: 2017-04-01
@@ -99,26 +97,24 @@ experience:
     summary: Developed a scoring framework for comparing RNA-seq differential-expression methods.
 
 skills:
-  - name: Omics analysis
+  - name: Omics & statistical analysis
     items:
       - label: Proteomics & phosphoproteomics
-        level: 5
       - label: Transcriptomics & regulatory genomics
-        level: 4
-      - label: Multi-omics integration
-        level: 4
-      - label: Statistical analysis
-        level: 5
+      - label: Multi-omics & clinical integration
+      - label: Longitudinal & differential analysis
   - name: Reproducible computing
     items:
-      - label: R / Bioconductor
-        level: 5
+      - label: R & Bioconductor
       - label: Git, renv & containers
-        level: 4
-      - label: HPC workflows
-        level: 4
-      - label: Scientific visualization
-        level: 5
+      - label: HPC & automated workflows
+      - label: Quality control & documentation
+  - name: Scientific software & communication
+    items:
+      - label: Shiny dashboards
+      - label: ggplot2, Quarto & R Markdown
+      - label: Network visualization
+      - label: Scientific writing & presentations
 
 languages:
   - name: Catalan

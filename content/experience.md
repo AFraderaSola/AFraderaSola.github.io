@@ -1,5 +1,5 @@
 ---
-title: Experience
+title: Experience & Skills
 date: 2026-11-29
 type: landing
 
@@ -9,6 +9,7 @@ design:
 sections:
   - block: resume-experience
     content:
+      title: Professional experience
       username: me
     design:
       date_format: 'January 2006'
