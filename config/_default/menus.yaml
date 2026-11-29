@@ -5,6 +5,9 @@ main:
   - name: Research
     url: /#research
     weight: 20
+  - name: Network
+    url: /#network
+    weight: 25
   - name: Publications
     url: publications/
     weight: 30

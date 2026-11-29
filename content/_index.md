@@ -34,12 +34,28 @@ sections:
       text: |-
         I work at the intersection of **quantitative proteomics**, **statistical analysis**,
         and **biological interpretation**. My current research at the German Cancer Research
-        Center focuses on a 70-patient lung adenocarcinoma cohort, integrating tumour,
-        adjacent tissue, plasma, phosphoproteomic, and clinical measurements.
+        Center integrates tumour, adjacent tissue, plasma, phosphoproteomic, and clinical
+        measurements from a deeply characterized lung adenocarcinoma cohort.
 
         Across cancer, host-pathogen, and basic cell-biology projects, I build transparent,
         version-controlled workflows designed to make complex omics studies reproducible,
         reviewable, and useful to interdisciplinary teams.
+    design:
+      columns: '1'
+
+  - block: markdown
+    id: network
+    content:
+      title: A career in connected data
+      subtitle: Explore how training, research positions, publications, and projects overlap through time
+      text: |-
+        The interactive network below is generated from the same structured ideas that underpin
+        my CV. Select a node to inspect it, filter the view by category, or drag and zoom to explore
+        the connections. Solid links trace progression; lighter links connect related work.
+
+        <iframe class="career-network-frame" src="/network/" title="Interactive career network for Albert Fradera Sola" loading="lazy"></iframe>
+
+        <span class="network-fallback">If the visualization does not load, <a href="/network/" target="_blank" rel="noopener">open the interactive network in a new tab</a>.</span>
     design:
       columns: '1'
 

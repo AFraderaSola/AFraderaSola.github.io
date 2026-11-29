@@ -1,0 +1,53 @@
+/* Improve long-form readability while preserving centered headings and compact metadata. */
+.prose p,
+.article-style p,
+.hb-landing-page section .markdown p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.career-network-frame {
+  display: block;
+  width: 100%;
+  min-height: 640px;
+  margin: 2rem 0 0.75rem;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 1rem;
+  background: #f7fafc;
+  box-shadow: 0 22px 55px -38px rgba(18, 54, 78, 0.65);
+}
+
+.network-fallback {
+  display: block;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.network-page-link {
+  margin: 1.75rem 0;
+  text-align: center;
+}
+
+.network-page-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: #174e75;
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.network-page-link a:hover,
+.network-page-link a:focus-visible {
+  background: #0f3b5c;
+}
+
+@media (max-width: 720px) {
+  .career-network-frame {
+    min-height: 700px;
+  }
+}

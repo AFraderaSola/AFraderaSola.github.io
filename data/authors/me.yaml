@@ -67,8 +67,8 @@ experience:
     org: German Cancer Research Center (DKFZ)
     start: 2025-07-01
     summary: |
-      Lead the computational analysis of a 70-patient lung adenocarcinoma cohort
-      spanning tumour, patient-matched adjacent tumour-free tissue, and plasma.
+      Lead the computational analysis of a deeply characterized lung adenocarcinoma
+      cohort spanning tumour, patient-matched adjacent tumour-free tissue, and plasma.
       Integrate proteomic, phosphoproteomic, and clinical data; develop reusable,
       version-controlled workflows; and work closely with clinical and experimental teams.
   - role: Bioinformatician & Postdoctoral Researcher

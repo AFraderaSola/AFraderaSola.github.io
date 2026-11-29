@@ -1,7 +1,7 @@
 ---
 title: Multi-omics analysis of lung adenocarcinoma
 date: 2025-07-01
-summary: Integrating tissue, plasma, proteomic, phosphoproteomic, and clinical data from a 70-patient lung adenocarcinoma cohort.
+summary: Integrating tissue, plasma, proteomic, phosphoproteomic, and clinical data from a deeply characterized lung adenocarcinoma cohort.
 tags:
   - Proteomics
   - Phosphoproteomics
@@ -9,7 +9,7 @@ tags:
   - Cancer research
 ---
 
-I lead the computational analysis of a 70-patient lung adenocarcinoma cohort
+I lead the computational analysis of a deeply characterized lung adenocarcinoma cohort
 comprising tumour, patient-matched adjacent tumour-free tissue, and plasma specimens.
 
 The work brings together proteomic, phosphoproteomic, and clinical data to identify
