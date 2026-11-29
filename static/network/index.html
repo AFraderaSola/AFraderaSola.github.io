@@ -124,12 +124,81 @@
     #detail-link { display: inline-flex; margin-top: 10px; color: var(--accent); font-size: 13px; font-weight: 750; text-decoration: none; }
     #detail-link:hover, #detail-link:focus-visible { text-decoration: underline; outline: none; }
 
+    body.compact {
+      padding: 0 12px 12px;
+      background: transparent;
+    }
+
+    .compact .network-shell {
+      grid-template-rows: minmax(330px, 1fr) auto;
+      gap: 10px;
+      min-height: 470px;
+    }
+
+    .compact .toolbar { display: none; }
+
+    .compact .canvas-wrap {
+      min-height: 330px;
+      border-color: #d9e5ea;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 47%, rgba(23, 78, 117, 0.09), transparent 18%),
+        radial-gradient(circle at 78% 22%, rgba(22, 143, 135, 0.09), transparent 28%),
+        radial-gradient(circle at 22% 76%, rgba(118, 84, 143, 0.07), transparent 25%),
+        linear-gradient(180deg, #fff, #f7fafc);
+    }
+
+    .compact svg { min-height: 330px; }
+    .compact .orbit { fill: none; stroke: #dfe9ee; stroke-width: 1; stroke-dasharray: 3 7; }
+    .compact .edge { stroke-width: 1.8; opacity: 0.78; }
+    .compact .edge.active { stroke-width: 3; }
+    .compact .node circle { stroke-width: 3; }
+    .compact .node text { font-size: 13px; }
+    .compact .node.central circle { filter: drop-shadow(0 6px 10px rgba(23, 78, 117, 0.28)); }
+    .compact .node.central text { font-size: 15px; }
+
+    .compact .details {
+      grid-template-columns: minmax(170px, 0.8fr) minmax(240px, 1.4fr);
+      min-height: 92px;
+      padding: 11px 14px;
+      border-radius: 14px;
+    }
+
+    .compact .details h2 { font-size: 16px; }
+    .compact .details .meta { font-size: 12px; }
+    .compact .details .description { font-size: 13px; line-height: 1.45; }
+
+    @keyframes signaturePulse {
+      0%, 100% { opacity: 0.18; transform: scale(0.88); }
+      50% { opacity: 0.42; transform: scale(1.12); }
+    }
+
+    .compact .signature-halo {
+      fill: #174e75;
+      opacity: 0.18;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: signaturePulse 4.5s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .compact .signature-halo { animation: none; }
+    }
+
     @media (max-width: 680px) {
       body { padding: 12px; }
       .network-shell { min-height: 700px; }
       .hint { width: 100%; }
       .details { grid-template-columns: 1fr; }
       .node text { font-size: 13px; }
+
+      body.compact { padding: 0 8px 8px; }
+      .compact .network-shell { min-height: 440px; }
+      .compact .canvas-wrap,
+      .compact svg { min-height: 300px; }
+      .compact .details { grid-template-columns: 1fr; min-height: 118px; }
+      .compact .details .description { text-align: left; }
+      .compact .node text { font-size: 14px; }
     }
   </style>
 </head>
@@ -165,6 +234,9 @@
 
   <script>
     (() => {
+      const compactMode = new URLSearchParams(window.location.search).get("compact") === "1";
+      document.body.classList.toggle("compact", compactMode);
+
       const categories = {
         "Shiny apps": { color: "#168f87", lane: 110 },
         Experience: { color: "#174e75", lane: 210 },
@@ -223,6 +295,145 @@
       const activeCategories = new Set(Object.keys(categories));
       const state = { scale: 1, x: 0, y: 0, selected: null, pan: null, drag: null };
       const ns = "http://www.w3.org/2000/svg";
+
+      function renderCompactNetwork() {
+        document.querySelector(".toolbar").hidden = true;
+        document.querySelector("#network-desc").textContent = "A curated constellation connecting selected experience, education, papers, and Shiny applications.";
+
+        const compactNodes = [
+          {
+            id: "albert",
+            label: "Albert Fradera Sola",
+            category: "Experience",
+            years: "Computational proteomics scientist",
+            title: "A career in connected data",
+            description: "Select a node to trace connections between research roles, publications, education, and interactive scientific resources.",
+            x: 500,
+            y: 238,
+            central: true
+          },
+          { ...byId.get("phd"), x: 500, y: 65, url: "/experience/" },
+          { ...byId.get("imb"), x: 245, y: 145, url: "/experience/" },
+          { ...byId.get("fli"), x: 185, y: 285, url: "/experience/" },
+          { ...byId.get("dkfz"), x: 350, y: 425, url: "/experience/" },
+          { ...byId.get("rine-app"), x: 755, y: 100 },
+          { ...byId.get("rbp-paper"), x: 855, y: 205, url: "/publications/2023-rbp/" },
+          { ...byId.get("leishmania-app"), x: 810, y: 310 },
+          { ...byId.get("leishmania-paper"), x: 710, y: 425, url: "/publications/2026-leishmania/" },
+          { ...byId.get("tetrahymena-app"), x: 510, y: 410 },
+          { ...byId.get("tetrahymena-paper"), x: 930, y: 410, url: "/publications/2026-tetrahymena-ddr/" }
+        ];
+
+        const compactById = new Map(compactNodes.map(node => [node.id, node]));
+        const compactEdges = [
+          ["albert", "phd"], ["albert", "imb"], ["albert", "fli"], ["albert", "dkfz"],
+          ["imb", "fli"], ["fli", "dkfz"],
+          ["imb", "rine-app"], ["rine-app", "rbp-paper"],
+          ["fli", "leishmania-app"], ["leishmania-app", "leishmania-paper"],
+          ["fli", "tetrahymena-app"], ["tetrahymena-app", "tetrahymena-paper"]
+        ].map(([source, target]) => ({ source, target }));
+
+        [125, 225].forEach(radius => {
+          axesLayer.append(svgEl("circle", { cx: 500, cy: 238, r: radius, class: "orbit" }));
+        });
+
+        compactEdges.forEach(edge => {
+          const source = compactById.get(edge.source);
+          const target = compactById.get(edge.target);
+          const line = svgEl("line", {
+            x1: source.x,
+            y1: source.y,
+            x2: target.x,
+            y2: target.y,
+            class: "edge related"
+          });
+          edge.el = line;
+          edgesLayer.append(line);
+        });
+
+        function updateCompactSelection(selectedId) {
+          compactNodes.forEach(node => {
+            const connected = compactEdges.some(edge =>
+              (edge.source === selectedId && edge.target === node.id) ||
+              (edge.target === selectedId && edge.source === node.id));
+            node.el.classList.toggle("selected", node.id === selectedId);
+            node.el.classList.toggle("dimmed", Boolean(selectedId) && node.id !== selectedId && !connected);
+          });
+          compactEdges.forEach(edge => {
+            const active = selectedId && (edge.source === selectedId || edge.target === selectedId);
+            edge.el.classList.toggle("active", Boolean(active));
+            edge.el.classList.toggle("dimmed", Boolean(selectedId) && !active);
+          });
+        }
+
+        function showCompactDetails(node, selected = false) {
+          document.querySelector("#detail-title").textContent = node.title;
+          document.querySelector("#detail-meta").textContent = `${node.years} · ${node.central ? "Career overview" : node.category}`;
+          document.querySelector("#detail-description").textContent = node.description;
+          const detailLink = document.querySelector("#detail-link");
+          detailLink.hidden = !node.url;
+          if (node.url) {
+            detailLink.href = node.url;
+            detailLink.target = node.url.startsWith("/") ? "_top" : "_blank";
+            detailLink.textContent = node.category === "Shiny apps" ? "Open dashboard" : "Explore this work";
+          }
+          if (selected) updateCompactSelection(node.id === "albert" ? null : node.id);
+        }
+
+        compactNodes.forEach(node => {
+          const group = svgEl("g", {
+            class: `node signature-node${node.central ? " central" : ""}`,
+            tabindex: "0",
+            role: "button",
+            "aria-label": `${node.title}, ${node.years}`,
+            transform: `translate(${node.x} ${node.y})`
+          });
+          if (node.central) group.append(svgEl("circle", { r: 31, class: "signature-halo" }));
+          const circle = svgEl("circle", {
+            r: node.central ? 19 : 11,
+            fill: node.central ? "#174e75" : categories[node.category].color
+          });
+          let labelX = node.x > 610 ? -17 : 17;
+          let labelY = 4;
+          let anchor = node.x > 610 ? "end" : "start";
+          if (node.central) { labelX = 0; labelY = 49; anchor = "middle"; }
+          if (node.id === "phd") { labelX = 0; labelY = -20; anchor = "middle"; }
+          const label = svgEl("text", { x: labelX, y: labelY, "text-anchor": anchor });
+          label.textContent = node.label;
+          group.append(circle, label);
+          group.addEventListener("mouseenter", () => showCompactDetails(node));
+          group.addEventListener("focus", () => showCompactDetails(node));
+          group.addEventListener("click", event => {
+            event.stopPropagation();
+            state.selected = state.selected === node.id ? null : node.id;
+            if (state.selected) showCompactDetails(node, true);
+            else {
+              updateCompactSelection(null);
+              showCompactDetails(compactById.get("albert"));
+            }
+          });
+          group.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              group.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+            }
+          });
+          node.el = group;
+          nodesLayer.append(group);
+        });
+
+        svg.addEventListener("click", () => {
+          state.selected = null;
+          updateCompactSelection(null);
+          showCompactDetails(compactById.get("albert"));
+        });
+        showCompactDetails(compactById.get("albert"));
+      }
+
+      if (compactMode) {
+        renderCompactNetwork();
+        return;
+      }
 
       const yearX = year => 90 + ((year - 2009) / (2026 - 2009)) * 830;
       const laneOffsets = {

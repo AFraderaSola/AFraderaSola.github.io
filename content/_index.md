@@ -14,7 +14,27 @@ sections:
         combines quantitative proteomics, statistical modelling, scientific software,
         and close collaboration with experimental and clinical teams.
 
-        ### Research
+        <div class="signature-network-block">
+          <div class="signature-network-intro">
+            <span class="signature-network-kicker">Interactive career constellation</span>
+            <h3>A career in connected data</h3>
+            <p>Explore how selected research roles, publications, and scientific applications connect. Select a node for context, or open the complete network for the full timeline.</p>
+          </div>
+
+          <iframe class="signature-network-frame" src="/network/?compact=1" title="A compact interactive constellation of Albert Fradera Sola's career" loading="eager"></iframe>
+
+          <div class="signature-network-footer">
+            <div class="signature-network-legend" aria-label="Network categories">
+              <span style="--legend-color:#174e75">Experience</span>
+              <span style="--legend-color:#76548f">Education</span>
+              <span style="--legend-color:#c65a4b">Papers</span>
+              <span style="--legend-color:#168f87">Shiny apps</span>
+            </div>
+            <a href="/career-network/">Explore the complete career network</a>
+          </div>
+        </div>
+
+        <h3 id="research"><span class="research-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.1L5.2 17a2.4 2.4 0 0 0 2.05 3.65h9.5A2.4 2.4 0 0 0 18.8 17L14 9.1V3"/><path d="M7.4 14h9.2"/></svg></span><span>Research</span></h3>
 
         My current research integrates tumour, adjacent tissue, plasma,
         phosphoproteomic, and clinical measurements from a deeply characterized lung
