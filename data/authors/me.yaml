@@ -1,0 +1,137 @@
+schema: hugoblox/author/v1
+slug: me
+is_owner: true
+name:
+  display: Albert Fradera Sola
+  given: Albert
+  family: Fradera Sola
+  alternate: ''
+  pronunciation: ''
+  pronouns: he/him
+postnominals:
+  - PhD
+role: Computational Proteomics Scientist
+bio: |
+  Postdoctoral bioinformatician specializing in computational proteomics and
+  phosphoproteomics, with broader experience in transcriptomics, regulatory
+  genomics, and multi-omics integration. I develop reproducible workflows that
+  connect molecular measurements with biological and clinically relevant
+  interpretation.
+
+affiliations:
+  - name: German Cancer Research Center (DKFZ)
+    url: https://www.dkfz.de/en/systems-biology-of-signal-transduction
+
+links:
+  - icon: at-symbol
+    url: mailto:afraderasola@gmail.com
+    label: Email Albert Fradera Sola
+  - icon: brands/github
+    url: https://github.com/AFraderaSola
+    label: GitHub
+  - icon: brands/linkedin
+    url: https://www.linkedin.com/in/albert-fradera-sola-500913339/
+    label: LinkedIn
+  - icon: academicons/google-scholar
+    url: https://scholar.google.com/citations?user=S0Hv4nUAAAAJ
+    label: Google Scholar
+  - icon: academicons/orcid
+    url: https://orcid.org/0000-0002-4780-9312
+    label: ORCID
+
+interests:
+  - Computational proteomics
+  - Phosphoproteomics
+  - Multi-omics integration
+  - Clinical cohort analysis
+  - Network and systems biology
+  - Reproducible research
+
+education:
+  - degree: PhD in Bioinformatics & Molecular Biology
+    institution: Johannes Gutenberg University Mainz
+    start: 2018-11-01
+    end: 2024-01-31
+    summary: Quantitative mass-spectrometry-based proteomics to investigate RNA-protein interactions.
+  - degree: MSc in Omics Data Analysis
+    institution: University of Vic
+    start: 2016-09-01
+    end: 2017-10-31
+  - degree: BSc in Biochemistry
+    institution: University of Barcelona
+    start: 2009-09-01
+    end: 2016-06-30
+
+experience:
+  - role: Bioinformatician & Postdoctoral Researcher
+    org: German Cancer Research Center (DKFZ)
+    start: 2025-07-01
+    summary: |
+      Lead the computational analysis of a 70-patient lung adenocarcinoma cohort
+      spanning tumour, patient-matched adjacent tumour-free tissue, and plasma.
+      Integrate proteomic, phosphoproteomic, and clinical data; develop reusable,
+      version-controlled workflows; and work closely with clinical and experimental teams.
+  - role: Bioinformatician & Postdoctoral Researcher
+    org: Friedrich-Loeffler-Institut
+    start: 2023-04-01
+    end: 2025-06-30
+    summary: |
+      Analysed longitudinal quantitative proteomics studies across host-pathogen
+      interactions and DNA-damage responses. Developed analysis software, curated
+      data resources, and integrated more than 250 paired proteome and transcriptome measurements.
+  - role: PhD Researcher
+    org: Institute of Molecular Biology (IMB)
+    start: 2018-11-01
+    end: 2023-03-31
+    summary: |
+      Developed quantitative proteomics and network-biology approaches to characterize
+      RNA-binding protein interactions and infer protein function. Built reproducible
+      R workflows and an interactive resource for proteomic interaction networks.
+  - role: Research Assistant
+    org: Institute of Molecular Biology (IMB)
+    start: 2018-02-01
+    end: 2018-09-30
+    summary: Genomics data management, analysis, integration, and visualization.
+  - role: MSc Researcher
+    org: Aberystwyth University
+    start: 2017-04-01
+    end: 2017-10-31
+    summary: Developed a scoring framework for comparing RNA-seq differential-expression methods.
+
+skills:
+  - name: Omics analysis
+    items:
+      - label: Proteomics & phosphoproteomics
+        level: 5
+      - label: Transcriptomics & regulatory genomics
+        level: 4
+      - label: Multi-omics integration
+        level: 4
+      - label: Statistical analysis
+        level: 5
+  - name: Reproducible computing
+    items:
+      - label: R / Bioconductor
+        level: 5
+      - label: Git, renv & containers
+        level: 4
+      - label: HPC workflows
+        level: 4
+      - label: Scientific visualization
+        level: 5
+
+languages:
+  - name: Catalan
+    level: 5
+    label: Native
+  - name: Spanish
+    level: 5
+    label: Native
+  - name: English
+    level: 5
+    label: Professional proficiency
+  - name: German
+    level: 2
+    label: Elementary proficiency
+
+awards: []
