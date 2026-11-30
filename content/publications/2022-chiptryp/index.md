@@ -26,10 +26,15 @@ publication:
   name: PLOS Pathogens
 publication_types:
 - article-journal
+peer_reviewed: true
+open_access: true
 publishDate: "2022-06-08T00:00:00Z"
 # slides: example
 summary: ChIP-Seq data was analyzed to characterize the novel SNF2 ATPase in Trypanosoma brucei. Differential H2A.Z deposition was detected after RNAi depletion (against no depletion control) and visualized with genome tracks.
-tags: Genomics
+tags:
+- Regulatory genomics
+- ChIP-seq
+- Parasite biology
 title: A novel SNF2 ATPase complex in Trypanosoma brucei with a role in H2A.Z-mediated chromatin remodeling
 ---
 

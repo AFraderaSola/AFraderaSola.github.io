@@ -31,10 +31,15 @@ publication:
   name: Nature Communications
 publication_types:
 - article-journal
+peer_reviewed: true
+open_access: true
 publishDate: "2021-05-11T00:00:00Z"
 # slides: example
 summary: RNA-Seq data was analyzed to characterize two novel telomere binding proteins (TEBP-1 and TEBP-2). Differential gene expression was investigated on KO worms (against a control strain).
-tags: Genomics
+tags:
+- Proteomics
+- Transcriptomics
+- Telomere biology
 title: The double-stranded DNA-binding proteins TEBP-1 and TEBP-2 form a telomeric complex with POT-1
 ---
 

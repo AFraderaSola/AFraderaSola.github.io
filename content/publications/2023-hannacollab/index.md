@@ -38,9 +38,13 @@ publication:
   name: Nature Communications
 publication_types:
 - article-journal
+peer_reviewed: true
+open_access: true
 publishDate: "2023-12-12T00:00:00Z"
 # slides: example
-tags: Genomics
+tags:
+- Quantitative analysis
+- Telomere biology
 title: ZNF524 directly interacts with telomeric DNA and supports telomere integrity
 ---
 

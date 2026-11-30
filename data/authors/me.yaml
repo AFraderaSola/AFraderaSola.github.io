@@ -124,7 +124,7 @@ languages:
     level: 5
     label: Native
   - name: English
-    level: 5
+    level: 4
     label: Professional proficiency
   - name: German
     level: 2

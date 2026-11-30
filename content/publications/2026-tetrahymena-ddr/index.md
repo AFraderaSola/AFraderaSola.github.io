@@ -23,6 +23,7 @@ featured: true
 tags:
   - Proteomics
   - Transcriptomics
+  - Multi-omics
   - DNA damage response
 hugoblox:
   ids:

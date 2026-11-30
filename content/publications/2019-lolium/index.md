@@ -26,10 +26,15 @@ publication:
   name: PLOS ONE
 publication_types:
 - article-journal
+peer_reviewed: true
+open_access: true
 publishDate: "2019-07-30T00:00:00Z"
 # slides: example
 summary: A jury vote style scoring function to assess differential gene expression in RNA-Seq data is applied to root and leaf Lolium perenne tissues under different water stress conditions. 
-tags: Genomics
+tags:
+- Transcriptomics
+- Differential expression
+- Plant biology
 title: Differential gene expression and gene ontologies associated with increasing water-stress in leaf and root transcriptomes of perennial ryegrass (Lolium perenne)
 ---
 

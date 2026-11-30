@@ -28,9 +28,14 @@ publication:
   name: iScience
 publication_types:
 - article-journal
+peer_reviewed: true
+open_access: true
 publishDate: "2023-04-29T00:00:00Z"
 # slides: example
-tags: Proteomics
+tags:
+- Proteomics
+- Comparative biology
+- DNA repair
 title: DNA damage repair proteins across the Tree of Life
 ---
 

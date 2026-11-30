@@ -25,6 +25,7 @@ summary: Co-first-author study combining longitudinal quantitative proteomics, d
 featured: true
 tags:
   - Proteomics
+  - Longitudinal analysis
   - Host-pathogen interaction
   - Leishmania
 hugoblox:

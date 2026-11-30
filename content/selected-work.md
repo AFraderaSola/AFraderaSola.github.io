@@ -21,7 +21,7 @@ sections:
             <h3>Lung adenocarcinoma across tissue and plasma</h3>
             <p><strong>Challenge.</strong> Integrate proteomic, phosphoproteomic, clinical, and multi-compartment measurements from a deeply characterized cohort.</p>
             <p><strong>Contribution.</strong> Lead computational analysis and develop reusable workflows for quality control, differential abundance, pathway analysis, kinase activity, and data integration.</p>
-            <a href="/projects/lung-cancer-multiomics/">Read the case study</a>
+            <a href="/projects/lung-cancer-multiomics/">View case study</a>
           </article>
 
           <article class="case-study-card">
@@ -45,7 +45,7 @@ sections:
             <h3>RNA-binding protein interactome</h3>
             <p><strong>Challenge.</strong> Turn large affinity-proteomics experiments into interpretable protein-interaction and RNA-dependency networks.</p>
             <p><strong>Output.</strong> Reproducible network analysis, a peer-reviewed study, and RINE—an interactive resource for exploring functional associations.</p>
-            <div class="case-study-links"><a href="/projects/rbp-interactome/">Case study</a><a href="https://butterlab.imb-mainz.de/RINE/" target="_blank" rel="noopener">Open RINE</a></div>
+            <div class="case-study-links"><a href="/projects/rbp-interactome/">View case study</a><a href="https://butterlab.imb-mainz.de/RINE/" target="_blank" rel="noopener">Open dashboard</a></div>
           </article>
 
           <article class="case-study-card">
@@ -53,7 +53,7 @@ sections:
             <h3>RNA-seq differential-expression scoring</h3>
             <p><strong>Challenge.</strong> Compare differential-expression methods without reducing performance to a single opaque ranking.</p>
             <p><strong>Contribution.</strong> Developed a structured scoring framework and visual approach for interpreting method behaviour across criteria.</p>
-            <a href="/projects/rnaseq-scoring/">Read the case study</a>
+            <a href="/projects/rnaseq-scoring/">View case study</a>
           </article>
 
           <article class="case-study-card">

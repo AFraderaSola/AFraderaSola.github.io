@@ -29,10 +29,14 @@ publication:
   name: RNA
 publication_types:
 - article-journal
+peer_reviewed: true
+open_access: true
 publishDate: "2020-10-30T00:00:00Z"
 # slides: example
 summary: SILAC TERRA pulldowns were analyzed for human and murine cell lines. Enriched proteins were functionally analyzed with GO terms.
-tags: Proteomics
+tags:
+- Proteomics
+- Telomere biology
 title: PAR-TERRA is the main contributor to telomeric repeat-containing RNA transcripts in normal and cancer mouse cells
 ---
 

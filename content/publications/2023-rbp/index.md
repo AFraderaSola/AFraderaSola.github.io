@@ -25,10 +25,15 @@ publication:
   name: Nucleic Acids Research
 publication_types:
 - article-journal
+peer_reviewed: true
+open_access: true
 publishDate: "2023-04-18T00:00:00Z"
 # slides: example
 summary: Mass spectrometry-based proteomics data was analyzed to characterize novel interactors for RNA-binding proteins. Network and systems biology strategies revealed concurrent interaction binding patterns and novel functionalities for such proteins. 
-tags: Proteomics
+tags:
+- Proteomics
+- Network biology
+- RNA biology
 title: RNA-dependent interactome allows network-based assignment of RNA-binding protein function 
 ---
 

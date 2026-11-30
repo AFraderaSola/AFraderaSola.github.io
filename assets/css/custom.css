@@ -309,6 +309,105 @@
   justify-content: flex-end;
 }
 
+/* Present expertise as capability clusters rather than a flat or subjective rating list. */
+#section-resume-skills .grid {
+  max-width: 1100px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+#section-resume-skills .grid > .w-full {
+  --skill-accent: #174e75;
+  position: relative;
+  overflow: hidden;
+  padding: 1.35rem;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--hb-color-background, #fff) 97%, var(--skill-accent) 3%);
+  box-shadow: 0 18px 44px -38px rgba(18, 54, 78, 0.72);
+}
+
+#section-resume-skills .grid > .w-full:nth-child(1) { --skill-accent: #168f87; }
+#section-resume-skills .grid > .w-full:nth-child(2) { --skill-accent: #174e75; }
+#section-resume-skills .grid > .w-full:nth-child(3) { --skill-accent: #76548f; }
+
+#section-resume-skills .grid > .w-full::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.25rem;
+  background: var(--skill-accent);
+  content: '';
+}
+
+#section-resume-skills .grid > .w-full > .mb-5 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3rem;
+  margin-bottom: 1rem;
+  line-height: 1.25;
+}
+
+#section-resume-skills .grid > .w-full > .mb-5::before {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 2.5rem;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--skill-accent) 13%, transparent);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 1.35rem;
+  content: '';
+}
+
+#section-resume-skills .grid > .w-full:nth-child(1) > .mb-5::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23168f87' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6.1L5.2 17a2.4 2.4 0 0 0 2.05 3.65h9.5A2.4 2.4 0 0 0 18.8 17L14 9.1V3'/%3E%3Cpath d='M7.4 14h9.2'/%3E%3C/svg%3E");
+}
+
+#section-resume-skills .grid > .w-full:nth-child(2) > .mb-5::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23174e75' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14'/%3E%3C/svg%3E");
+}
+
+#section-resume-skills .grid > .w-full:nth-child(3) > .mb-5::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2376548f' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19V9M10 19V5M16 19v-7M22 19V3'/%3E%3Cpath d='M2 19h22'/%3E%3C/svg%3E");
+}
+
+#section-resume-skills .skills-content {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 0.65rem;
+  padding: 0.62rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--skill-accent) 19%, transparent);
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--hb-color-background, #fff) 96%, var(--skill-accent) 4%);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+#section-resume-skills .skills-content:last-child { margin-bottom: 0; }
+
+#section-resume-skills .skills-content:hover {
+  border-color: color-mix(in srgb, var(--skill-accent) 52%, transparent);
+  transform: translateY(-2px);
+}
+
+#section-resume-skills .skills-name {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
+#section-resume-skills .skills-name::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 0.5rem;
+  border-radius: 50%;
+  background: var(--skill-accent);
+  content: '';
+}
+
 .career-network-frame {
   display: block;
   position: relative;
@@ -419,6 +518,10 @@
 
   .contact-actions {
     justify-content: flex-start;
+  }
+
+  #section-resume-skills .grid {
+    grid-template-columns: 1fr;
   }
 
   .signature-network-block {

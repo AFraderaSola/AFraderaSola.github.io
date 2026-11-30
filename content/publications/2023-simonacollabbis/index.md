@@ -28,9 +28,13 @@ publication:
   name: PLOS Pathogens
 publication_types:
 - article-journal
+peer_reviewed: true
+open_access: true
 publishDate: "2023-07-17T00:00:00Z"
 # slides: example
-tags: Proteomics
+tags:
+- Proteomics
+- Mitochondrial biology
 title: Characterization of two novel proteins involved in mitochondrial DNA anchoring in Trypanosoma brucei
 ---
 

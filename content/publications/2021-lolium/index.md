@@ -30,10 +30,15 @@ publication:
   name: PLOS ONE
 publication_types:
 - article-journal
+peer_reviewed: true
+open_access: true
 publishDate: "2021-04-08T00:00:00Z"
 # slides: example
 summary: The previously developed jury vote RNA-Seq differential expression assessment scoring function is now expanded to 4 genotypes, under water streess conditions (leaf and root tissues) 
-tags: Genomics
+tags:
+- Transcriptomics
+- Differential expression
+- Plant biology
 title: A comparison of shared patterns of differential gene expression and gene ontologies in response to water-stress in roots and leaves of four diverse genotypes of Lolium and Festuca spp. temperate pasture grasses
 ---
 

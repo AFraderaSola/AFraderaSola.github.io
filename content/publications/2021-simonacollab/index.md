@@ -26,10 +26,14 @@ publication:
   name: Journal of Cell Science
 publication_types:
 - article-journal
+peer_reviewed: true
+open_access: true
 publishDate: "2021-03-08T00:00:00Z"
 # slides: example
 summary: The protein of interest was investigated using mass spectrometry based quantitative proteomcis, under native and overexpressed conditions. The experimental method and following analysis were based on a label-free quantification approach.  
-tags: Proteomics
+tags:
+- Proteomics
+- Mitochondrial biology
 title: Characterization of the novel mitochondrial genome segregation factor TAP110 in Trypanosoma brucei
 ---
 
