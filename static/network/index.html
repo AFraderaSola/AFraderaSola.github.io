@@ -71,7 +71,9 @@
       stroke: #fff;
       stroke-linejoin: round;
       stroke-width: 4px;
+      transition: opacity 140ms ease;
     }
+    .experience-label.is-muted { opacity: 0.16; }
     .node.is-neighbour circle, .node:hover circle, .node:focus circle { stroke: #173042; stroke-width: 3; }
     .node.is-muted { opacity: 0.16; }
     .edge.is-muted { opacity: 0.06 !important; }
@@ -311,8 +313,13 @@
         })
         .attr("fill", item => colors[item.category]);
 
-      node
-        .filter(item => item.category === "Experience")
+      // Keep labels in a separate final SVG layer so no node can paint over them.
+      const experienceLabel = graph
+        .append("g")
+        .attr("class", "label-layer")
+        .selectAll("text")
+        .data(nodes.filter(item => item.category === "Experience"))
+        .enter()
         .append("text")
         .attr("class", "experience-label")
         .attr("x", item => item.labelSide === "left" ? (compactMode ? -11 : -13) : (compactMode ? 11 : 13))
@@ -369,6 +376,8 @@
         node
           .classed("is-neighbour", item => neighbourIds.has(item.id))
           .classed("is-muted", item => !neighbourIds.has(item.id));
+        experienceLabel
+          .classed("is-muted", item => !neighbourIds.has(item.id));
         link
           .classed("is-neighbour", edge => edge.source.id === selected.id || edge.target.id === selected.id)
           .classed("is-muted", edge => edge.source.id !== selected.id && edge.target.id !== selected.id);
@@ -376,6 +385,7 @@
 
       function clearFocus() {
         node.classed("is-neighbour", false).classed("is-muted", false);
+        experienceLabel.classed("is-muted", false);
         link.classed("is-neighbour", false).classed("is-muted", false);
       }
 
@@ -424,6 +434,7 @@
           .attr("x2", edge => edge.target.x)
           .attr("y2", edge => edge.target.y);
         node.attr("transform", item => `translate(${item.x},${item.y})`);
+        experienceLabel.attr("transform", item => `translate(${item.x},${item.y})`);
       }
 
       function drag(forceSimulation) {
