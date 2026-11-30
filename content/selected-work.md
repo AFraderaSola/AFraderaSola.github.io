@@ -8,7 +8,7 @@ sections:
   - block: markdown
     id: selected-work
     content:
-      title: Evidence behind the CV
+      title: Research in practice
       subtitle: Selected research, software, and interactive resources
       text: |-
         These case studies show how I approach scientific problems: define a tractable
