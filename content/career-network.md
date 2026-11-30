@@ -9,12 +9,16 @@ sections:
     id: network
     content:
       title: A career in connected data
-      subtitle: Explore how Shiny apps, experience, education, and papers overlap through time
+      subtitle: The CV network, updated with the current record and colours
       text: |-
-        This interactive network is generated from the same structured ideas that underpin
-        my CV. Select a node to inspect it, filter the view by layer, or drag and zoom to
-        explore the connections. Solid links trace progression; lighter links connect
-        related work.
+        Each dated CV entry becomes a node. Education and experience are connected
+        successively with solid lines and linked to one another where their dates overlap.
+        Papers connect to overlapping education or experience stages with dashed lines,
+        and every Shiny app connects only to its associated paper.
+
+        Hover over a node to reveal its entry, drag nodes to reshape the graph, and scroll
+        to zoom. The structure is produced by D3's force simulation rather than by a manual
+        timeline or a fixed visual arrangement.
 
         <iframe class="career-network-frame" src="/network/" title="Interactive career network for Albert Fradera Sola"></iframe>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Interactive career network · Albert Fradera Sola</title>
+  <title>Interactive CV network · Albert Fradera Sola</title>
   <style>
     :root {
       color-scheme: light;
@@ -11,8 +11,6 @@
       --muted: #627788;
       --surface: #ffffff;
       --canvas: #f5f9fb;
-      --line: #c8d7e0;
-      --accent: #174e75;
       --apps: #168f87;
       --experience: #174e75;
       --education: #76548f;
@@ -26,669 +24,334 @@
       height: 100%;
       min-height: 100%;
       margin: 0;
-      background: var(--canvas);
+      overflow: hidden;
+      background: transparent;
       color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    body { padding: 18px; }
-
-    .network-shell {
-      display: grid;
-      grid-template-rows: auto minmax(390px, 1fr) auto;
-      gap: 14px;
-      height: 100%;
-      min-height: 700px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px 16px;
-    }
-
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    button {
-      min-height: 36px;
-      border: 1px solid #bfd0da;
-      border-radius: 999px;
-      padding: 7px 12px;
-      background: var(--surface);
-      color: var(--ink);
-      font: inherit;
-      font-size: 14px;
-      font-weight: 650;
-      cursor: pointer;
-    }
-
-    button:hover, button:focus-visible { border-color: var(--accent); outline: none; }
-    button[aria-pressed="false"] { opacity: 0.45; }
-
-    .filter-dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      margin-right: 7px;
-      border-radius: 50%;
-      background: var(--dot);
-    }
-
-    .hint { color: var(--muted); font-size: 13px; }
-
-    .canvas-wrap {
+    main {
       position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 680px;
       overflow: hidden;
-      min-height: 500px;
       border: 1px solid #d4e0e7;
-      border-radius: 14px;
-      background:
-        radial-gradient(circle at 78% 18%, rgba(22, 143, 135, 0.09), transparent 29%),
-        linear-gradient(180deg, #fff, #f7fafc);
-    }
-
-    svg { display: block; width: 100%; height: 100%; min-height: 500px; touch-action: none; }
-    .axis-line { stroke: #d4e0e7; stroke-width: 1; }
-    .axis-label { fill: #78909f; font-size: 12px; text-anchor: middle; }
-    .lane-label { fill: #8194a1; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-    .edge { stroke: var(--line); stroke-width: 2; stroke-linecap: round; transition: opacity 160ms ease, stroke 160ms ease; }
-    .edge.sequence { stroke: #7d96a6; stroke-width: 2.6; }
-    .edge.related { stroke-dasharray: 4 5; opacity: 0.72; }
-    .edge.dimmed { opacity: 0.08; }
-    .edge.active { stroke: #183f59; opacity: 1; stroke-width: 3.5; }
-
-    .node { cursor: grab; transition: opacity 160ms ease; }
-    .node:active { cursor: grabbing; }
-    .node circle { stroke: #fff; stroke-width: 3; filter: drop-shadow(0 3px 5px rgba(24, 55, 75, 0.18)); }
-    .node text { fill: var(--ink); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
-    .node.dimmed { opacity: 0.14; }
-    .node.hidden { display: none; }
-    .node.selected circle { stroke: #102f43; stroke-width: 4; }
-
-    .details {
-      display: grid;
-      grid-template-columns: minmax(180px, 0.7fr) minmax(260px, 1.5fr);
-      gap: 8px 22px;
-      min-height: 86px;
-      padding: 14px 16px;
-      border: 1px solid #d4e0e7;
-      border-radius: 12px;
-      background: var(--surface);
-    }
-
-    .details h2 { margin: 0; font-size: 17px; line-height: 1.3; }
-    .details .meta { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
-    .details .description { margin: 0; align-self: center; color: #385164; font-size: 14px; line-height: 1.55; text-align: justify; }
-    #detail-link { display: inline-flex; margin-top: 10px; color: var(--accent); font-size: 13px; font-weight: 750; text-decoration: none; }
-    #detail-link:hover, #detail-link:focus-visible { text-decoration: underline; outline: none; }
-
-    body.compact {
-      padding: 0 12px 12px;
-      background: transparent;
-    }
-
-    .compact .network-shell {
-      grid-template-rows: minmax(330px, 1fr) auto;
-      gap: 10px;
-      min-height: 470px;
-    }
-
-    .compact .toolbar { display: none; }
-
-    .compact .canvas-wrap {
-      min-height: 330px;
-      border-color: #d9e5ea;
       border-radius: 16px;
       background:
-        radial-gradient(circle at 50% 47%, rgba(23, 78, 117, 0.09), transparent 18%),
-        radial-gradient(circle at 78% 22%, rgba(22, 143, 135, 0.09), transparent 28%),
-        radial-gradient(circle at 22% 76%, rgba(118, 84, 143, 0.07), transparent 25%),
+        radial-gradient(circle at 74% 20%, rgba(22, 143, 135, 0.07), transparent 28%),
         linear-gradient(180deg, #fff, #f7fafc);
     }
 
-    .compact svg { min-height: 330px; }
-    .compact .orbit { fill: none; stroke: #dfe9ee; stroke-width: 1; stroke-dasharray: 3 7; }
-    .compact .compact-lane-label { fill: #6f8492; font-size: 12px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
-    .compact .edge { stroke-width: 1.8; opacity: 0.78; }
-    .compact .edge.active { stroke-width: 3; }
-    .compact .node circle { stroke-width: 3; }
-    .compact .node text { font-size: 13px; }
-    .compact .node.central circle { filter: drop-shadow(0 6px 10px rgba(23, 78, 117, 0.28)); }
-    .compact .node.central text { font-size: 15px; }
-
-    .compact .details {
-      grid-template-columns: minmax(170px, 0.8fr) minmax(240px, 1.4fr);
-      min-height: 92px;
-      padding: 11px 14px;
-      border-radius: 14px;
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 680px;
+      cursor: move;
+      touch-action: none;
     }
 
-    .compact .details h2 { font-size: 16px; }
-    .compact .details .meta { font-size: 12px; }
-    .compact .details .description { font-size: 13px; line-height: 1.45; }
+    .edge { pointer-events: none; }
 
-    @keyframes signaturePulse {
-      0%, 100% { opacity: 0.18; transform: scale(0.88); }
-      50% { opacity: 0.42; transform: scale(1.12); }
+    .node {
+      cursor: grab;
+      outline: none;
+      transition: opacity 140ms ease;
     }
 
-    .compact .signature-halo {
-      fill: #174e75;
-      opacity: 0.18;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: signaturePulse 4.5s ease-in-out infinite;
+    .node:active { cursor: grabbing; }
+    .node circle { stroke: #fff; stroke-width: 2; filter: drop-shadow(0 2px 4px rgba(23, 48, 66, 0.2)); }
+    .experience-label {
+      fill: var(--ink);
+      font-size: 14px;
+      font-weight: 650;
+      paint-order: stroke;
+      pointer-events: none;
+      stroke: #fff;
+      stroke-linejoin: round;
+      stroke-width: 4px;
+    }
+    .node.is-neighbour circle, .node:hover circle, .node:focus circle { stroke: #173042; stroke-width: 3; }
+    .node.is-muted { opacity: 0.16; }
+    .edge.is-muted { opacity: 0.06 !important; }
+    .edge.is-neighbour { stroke: #294d64 !important; stroke-width: 2 !important; opacity: 0.9 !important; }
+
+    .legend {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 9px 12px;
+      border: 1px solid rgba(201, 216, 225, 0.9);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--muted);
+      font-size: 13px;
+      backdrop-filter: blur(7px);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .compact .signature-halo { animation: none; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+
+    .hint {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
     }
+
+    body.compact main,
+    body.compact svg { min-height: 430px; }
+
+    body.compact .legend,
+    body.compact .hint { display: none; }
 
     @media (max-width: 680px) {
-      body { padding: 12px; }
-      .network-shell { min-height: 700px; }
-      .hint { width: 100%; }
-      .details { grid-template-columns: 1fr; }
-      .node text { font-size: 13px; }
-
-      body.compact { padding: 0 8px 8px; }
-      .compact .network-shell { min-height: 440px; }
-      .compact .canvas-wrap,
-      .compact svg { min-height: 300px; }
-      .compact .details { grid-template-columns: 1fr; min-height: 118px; }
-      .compact .details .description { text-align: left; }
-      .compact .node text { font-size: 14px; }
+      main, svg { min-height: 620px; }
+      .hint { display: none; }
+      .legend { right: 12px; left: 12px; justify-content: center; border-radius: 14px; }
+      body.compact main,
+      body.compact svg { min-height: 430px; }
     }
   </style>
 </head>
 <body>
-  <main class="network-shell" aria-label="Interactive career network">
-    <div class="toolbar">
-      <div class="filters" aria-label="Filter network categories"></div>
-      <button id="reset" type="button">Reset view</button>
-      <span class="hint">Select or drag nodes · scroll to zoom · drag empty space to pan</span>
-    </div>
+  <main aria-label="Interactive CV network">
+    <svg id="cv-network" role="img" aria-labelledby="network-title network-description">
+      <title id="network-title">Albert Fradera Sola's interactive CV network</title>
+      <desc id="network-description">Education and experience form successive paths and connect where they overlap; papers connect to overlapping stages, and each Shiny app connects only to its associated paper.</desc>
+    </svg>
 
-    <div class="canvas-wrap">
-      <svg id="network" viewBox="0 0 1000 500" role="img" aria-labelledby="network-title network-desc">
-        <title id="network-title">Albert Fradera Sola's interactive career network</title>
-        <desc id="network-desc">A timeline connecting Shiny apps, experience, education, and papers.</desc>
-        <g id="camera">
-          <g id="axes"></g>
-          <g id="edges"></g>
-          <g id="nodes"></g>
-        </g>
-      </svg>
+    <p class="hint">Hover to highlight · drag nodes · scroll to zoom</p>
+    <div class="legend" aria-label="Network categories">
+      <span><i style="--dot:var(--apps)"></i>Shiny apps</span>
+      <span><i style="--dot:var(--experience)"></i>Experience</span>
+      <span><i style="--dot:var(--education)"></i>Education</span>
+      <span><i style="--dot:var(--papers)"></i>Papers</span>
     </div>
-
-    <section class="details" aria-live="polite">
-      <div>
-        <h2 id="detail-title">Explore the network</h2>
-        <p class="meta" id="detail-meta">2009–present · Shiny apps, experience, education, and papers</p>
-        <a id="detail-link" href="#" target="_blank" rel="noopener" hidden>Open dashboard</a>
-      </div>
-      <p class="description" id="detail-description">Choose a node to see how an app, position, degree, or paper fits into the wider career trajectory. Connected nodes are highlighted automatically.</p>
-    </section>
   </main>
 
+  <script src="./d3.v5.16.0.min.js"></script>
   <script>
     (() => {
       const compactMode = new URLSearchParams(window.location.search).get("compact") === "1";
       document.body.classList.toggle("compact", compactMode);
 
-      const categories = {
-        "Shiny apps": { color: "#168f87", lane: 110 },
-        Experience: { color: "#174e75", lane: 210 },
-        Education: { color: "#76548f", lane: 310 },
-        Papers: { color: "#c94c4c", lane: 420 }
+      const currentYear = 2026;
+      const colors = {
+        "Shiny apps": "#168f87",
+        Experience: "#174e75",
+        Education: "#76548f",
+        Papers: "#c94c4c"
       };
 
       const nodes = [
-        { id: "rine-app", label: "RINE explorer", category: "Shiny apps", year: 2023, years: "2023–present", title: "RBP interaction network explorer", description: "Explore protein–protein and RNA-dependent interaction networks for RNA-binding proteins.", url: "https://butterlab.imb-mainz.de/RINE/" },
-        { id: "leishmania-app", label: "Leishmania Infectome", category: "Shiny apps", year: 2025, years: "2023–present", title: "Leishmania Infectome dashboard", description: "Explore longitudinal host and parasite proteomes across three Leishmania species, time points, and analysis views.", url: "https://butterlab.imb-mainz.de/LInfDB/" },
-        { id: "tetrahymena-app", label: "Tetrahymena DDR", category: "Shiny apps", year: 2025.3, years: "2023–present", title: "Tetrahymena DNA-damage response dashboard", description: "Explore paired transcriptomic and proteomic response kinetics across genotoxic treatments and time points.", url: "https://butterlab.imb-mainz.de/TtDDR/" },
-        { id: "msc-research", label: "MSc research", category: "Experience", year: 2017, years: "2017", title: "MSc Researcher · Aberystwyth University", description: "Developed a scoring framework to assess differential-expression results from multiple RNA-seq methods." },
-        { id: "assistant", label: "Research assistant", category: "Experience", year: 2018, years: "2018", title: "Research Assistant · IMB", description: "Genomics data management, integration, analysis, and visualization." },
-        { id: "imb", label: "PhD researcher", category: "Experience", year: 2020.5, years: "2018–2023", title: "PhD Researcher · Institute of Molecular Biology", description: "Developed proteomics and network approaches to characterize RNA-binding protein interactions and infer protein function." },
-        { id: "fli", label: "Postdoc · FLI", category: "Experience", year: 2024, years: "2023–2025", title: "Bioinformatician & Postdoctoral Researcher · FLI", description: "Analysed longitudinal proteomics studies across host–pathogen interactions and DNA-damage responses." },
-        { id: "dkfz", label: "Postdoc · DKFZ", category: "Experience", year: 2025.7, years: "2025–present", title: "Bioinformatician & Postdoctoral Researcher · DKFZ", description: "Leads computational multi-omics analysis of a deeply characterized lung adenocarcinoma cohort." },
-        { id: "bsc", label: "BSc Biochemistry", category: "Education", year: 2012.5, years: "2009–2016", title: "BSc in Biochemistry", description: "University of Barcelona, with a foundation in molecular biology, biochemistry, and experimental research." },
-        { id: "msc", label: "MSc Omics", category: "Education", year: 2016.5, years: "2016–2017", title: "MSc in Omics Data Analysis", description: "Training in statistical genomics and computational analysis, including a framework for comparing RNA-seq differential-expression methods." },
-        { id: "phd", label: "PhD Bioinformatics", category: "Education", year: 2020.5, years: "2018–2024", title: "PhD in Bioinformatics & Molecular Biology", description: "Quantitative mass-spectrometry proteomics and network biology applied to RNA–protein interactions." },
-        { id: "ryegrass-paper", label: "RNA-seq methods", category: "Papers", year: 2019, years: "2019", title: "Differential gene expression under water stress in perennial ryegrass", description: "Lead-author work evaluating shared and method-specific RNA-seq differential-expression results." },
-        { id: "terra-paper", label: "TERRA", category: "Papers", year: 2020, years: "2020", title: "PAR-TERRA and telomeric repeat-containing RNA", description: "Collaborative proteomics work identifying conserved TERRA-interacting proteins." },
-        { id: "tebp-paper", label: "TEBP complex", category: "Papers", year: 2021, years: "2021", title: "TEBP-1 and TEBP-2 form a telomeric complex with POT-1", description: "Quantitative proteomics and functional characterization of a telomeric protein complex in C. elegans." },
-        { id: "tap110-paper", label: "TAP110", category: "Papers", year: 2021.25, years: "2021", title: "TAP110 in mitochondrial genome segregation", description: "Characterization of a kDNA-proximal factor involved in mitochondrial genome segregation in Trypanosoma brucei." },
-        { id: "swr1-paper", label: "SWR1-like complex", category: "Papers", year: 2022, years: "2022", title: "A novel SNF2 ATPase complex in Trypanosoma brucei", description: "A collaborative study of H2A.Z-mediated chromatin remodelling and transcriptional regulation." },
-        { id: "rbp-paper", label: "RBP interactome", category: "Papers", year: 2023, years: "2023", title: "RNA-dependent interactome allows network-based assignment of RBP function", description: "Lead-author study and community resource for protein–protein and RNA-dependent interactions across RNA-binding proteins." },
-        { id: "ddr-paper", label: "DNA repair", category: "Papers", year: 2023.15, years: "2023", title: "DNA damage repair proteins across the Tree of Life", description: "Comparative quantitative proteomics connecting conserved and previously uncharacterized proteins to DNA repair." },
-        { id: "kdna-paper", label: "kDNA anchoring", category: "Papers", year: 2023.3, years: "2023", title: "Novel proteins involved in mitochondrial DNA anchoring", description: "Proteomics and functional analysis of proteins connecting kinetoplast DNA to its segregation machinery." },
-        { id: "znf-paper", label: "ZNF524", category: "Papers", year: 2023.45, years: "2023", title: "ZNF524 supports telomere integrity", description: "Collaborative work identifying a direct telomere-binding protein involved in maintaining telomere integrity." },
-        { id: "zbtb-paper", label: "Zbtb48", category: "Papers", year: 2025, years: "2025", title: "Zbtb48 regulates Mtfp1 expression in zebrafish", description: "Collaborative multi-omics work on transcriptional regulation and mitochondrial dynamics." },
-        { id: "leishmania-paper", label: "Leishmania", category: "Papers", year: 2026, years: "2026", title: "Proteomics of infected macrophages", description: "Quantitative host–pathogen proteomics revealing candidate Leishmania virulence factors." },
-        { id: "tetrahymena-paper", label: "DNA response", category: "Papers", year: 2026.15, years: "2026", title: "A systems view on DNA damage response kinetics", description: "A systems-level analysis integrating molecular measurements across a DNA-damage response time course." }
+        { id: "rine-app", title: "RBP interaction network explorer", category: "Shiny apps", start: 2023, end: currentYear },
+        { id: "leishmania-app", title: "Leishmania Infectome dashboard", category: "Shiny apps", start: 2023, end: currentYear },
+        { id: "tetrahymena-app", title: "Tetrahymena DNA-damage response dashboard", category: "Shiny apps", start: 2023, end: currentYear },
+        { id: "msc-research", label: "MSc research", labelSide: "left", title: "MSc Researcher · Aberystwyth University", category: "Experience", start: 2017, end: 2017 },
+        { id: "assistant", label: "Research assistant", labelSide: "left", title: "Research Assistant · Institute of Molecular Biology", category: "Experience", start: 2018, end: 2018 },
+        { id: "imb", label: "PhD · IMB", labelSide: "right", title: "PhD Researcher · Institute of Molecular Biology", category: "Experience", start: 2018, end: 2023 },
+        { id: "fli", label: "Postdoc · FLI", labelSide: "right", title: "Bioinformatician & Postdoctoral Researcher · FLI", category: "Experience", start: 2023, end: 2025 },
+        { id: "dkfz", label: "Postdoc · DKFZ", labelSide: "left", title: "Bioinformatician & Postdoctoral Researcher · DKFZ", category: "Experience", start: 2025, end: currentYear },
+        { id: "bsc", title: "BSc in Biochemistry", category: "Education", start: 2009, end: 2016 },
+        { id: "msc", title: "MSc in Omics Data Analysis", category: "Education", start: 2016, end: 2017 },
+        { id: "phd", title: "PhD in Bioinformatics & Molecular Biology", category: "Education", start: 2018, end: 2024 },
+        { id: "ryegrass-paper", title: "Differential gene expression under water stress in perennial ryegrass", category: "Papers", start: 2019, end: 2019 },
+        { id: "terra-paper", title: "PAR-TERRA and telomeric repeat-containing RNA", category: "Papers", start: 2020, end: 2020 },
+        { id: "tebp-paper", title: "TEBP-1 and TEBP-2 form a telomeric complex with POT-1", category: "Papers", start: 2021, end: 2021 },
+        { id: "tap110-paper", title: "TAP110 in mitochondrial genome segregation", category: "Papers", start: 2021, end: 2021 },
+        { id: "swr1-paper", title: "A novel SNF2 ATPase complex in Trypanosoma brucei", category: "Papers", start: 2022, end: 2022 },
+        { id: "rbp-paper", title: "RNA-dependent interactome and network-based assignment of RBP function", category: "Papers", start: 2023, end: 2023 },
+        { id: "ddr-paper", title: "DNA damage repair proteins across the Tree of Life", category: "Papers", start: 2023, end: 2023 },
+        { id: "kdna-paper", title: "Novel proteins involved in mitochondrial DNA anchoring", category: "Papers", start: 2023, end: 2023 },
+        { id: "znf-paper", title: "ZNF524 supports telomere integrity", category: "Papers", start: 2023, end: 2023 },
+        { id: "zbtb-paper", title: "Zbtb48 regulates Mtfp1 expression in zebrafish", category: "Papers", start: 2025, end: 2025 },
+        { id: "leishmania-paper", title: "Proteomics of infected macrophages", category: "Papers", start: 2026, end: 2026 },
+        { id: "tetrahymena-paper", title: "A systems view on DNA damage response kinetics", category: "Papers", start: 2026, end: 2026 }
       ];
 
-      const edges = [
-        ["bsc", "msc", "sequence"], ["msc", "phd", "sequence"],
-        ["msc-research", "assistant", "sequence"], ["assistant", "imb", "sequence"], ["imb", "fli", "sequence"], ["fli", "dkfz", "sequence"],
-        ["msc", "msc-research", "related"], ["phd", "imb", "related"],
-        ["rine-app", "imb", "related"], ["rine-app", "rbp-paper", "related"],
-        ["leishmania-app", "fli", "related"], ["leishmania-app", "leishmania-paper", "related"],
-        ["tetrahymena-app", "fli", "related"], ["tetrahymena-app", "tetrahymena-paper", "related"],
-        ["ryegrass-paper", "msc-research", "related"], ["terra-paper", "imb", "related"],
-        ["tebp-paper", "imb", "related"], ["tap110-paper", "imb", "related"], ["swr1-paper", "imb", "related"],
-        ["rbp-paper", "imb", "related"], ["ddr-paper", "imb", "related"], ["kdna-paper", "imb", "related"], ["znf-paper", "imb", "related"],
-        ["rbp-paper", "fli", "related"], ["ddr-paper", "fli", "related"], ["kdna-paper", "fli", "related"], ["znf-paper", "fli", "related"],
-        ["zbtb-paper", "fli", "related"], ["zbtb-paper", "dkfz", "related"],
-        ["leishmania-paper", "dkfz", "related"], ["tetrahymena-paper", "dkfz", "related"]
-      ].map(([source, target, type]) => ({ source, target, type }));
+      function buildEdges(entries) {
+        const result = [];
 
-      const svg = document.querySelector("#network");
-      const camera = document.querySelector("#camera");
-      const axesLayer = document.querySelector("#axes");
-      const edgesLayer = document.querySelector("#edges");
-      const nodesLayer = document.querySelector("#nodes");
-      const filters = document.querySelector(".filters");
-      const byId = new Map(nodes.map(node => [node.id, node]));
-      const activeCategories = new Set(Object.keys(categories));
-      const state = { scale: 1, x: 0, y: 0, selected: null, pan: null, drag: null };
-      const ns = "http://www.w3.org/2000/svg";
+        ["Education", "Experience"].forEach(category => {
+          const ordered = entries
+            .filter(node => node.category === category)
+            .sort((first, second) => first.start - second.start || first.end - second.end);
+          ordered.slice(0, -1).forEach((node, index) => {
+            const next = ordered[index + 1];
+            result.push({ source: node.id, target: next.id, year: next.start, type: "sequence" });
+          });
+        });
 
-      function renderCompactNetwork() {
-        document.querySelector(".toolbar").hidden = true;
-        document.querySelector("#network-desc").textContent = "A reproducible constellation containing every education, experience, and Shiny application node, plus selected connected papers.";
+        const education = entries.filter(node => node.category === "Education");
+        const experience = entries.filter(node => node.category === "Experience");
+        education.forEach(degree => {
+          experience.forEach(role => {
+            const overlapStart = Math.max(degree.start, role.start);
+            const overlapEnd = Math.min(degree.end, role.end);
+            if (overlapStart <= overlapEnd) {
+              result.push({ source: degree.id, target: role.id, year: overlapEnd, type: "bridge" });
+            }
+          });
+        });
 
-        const isMobile = window.matchMedia("(max-width: 680px)").matches;
-        svg.setAttribute("viewBox", isMobile ? "0 0 600 720" : "0 0 1000 520");
+        const careerStages = entries.filter(node =>
+          node.category === "Education" || node.category === "Experience"
+        );
+        entries
+          .filter(node => node.category === "Papers")
+          .forEach(paper => {
+            careerStages.forEach(stage => {
+              const overlapStart = Math.max(paper.start, stage.start);
+              const overlapEnd = Math.min(paper.end, stage.end);
+              if (overlapStart <= overlapEnd) {
+                result.push({ source: paper.id, target: stage.id, year: overlapEnd, type: "related" });
+              }
+            });
+          });
 
-        const selectedPaperIds = new Set(["rbp-paper", "leishmania-paper", "tetrahymena-paper"]);
-        const paperUrls = {
-          "rbp-paper": "/publications/2023-rbp/",
-          "leishmania-paper": "/publications/2026-leishmania/",
-          "tetrahymena-paper": "/publications/2026-tetrahymena-ddr/"
+        const appPaperLinks = {
+          "rine-app": "rbp-paper",
+          "leishmania-app": "leishmania-paper",
+          "tetrahymena-app": "tetrahymena-paper"
         };
-        const includedCategories = new Set(["Education", "Experience", "Shiny apps"]);
-        const sourceNodes = nodes
-          .filter(node => includedCategories.has(node.category) || selectedPaperIds.has(node.id))
-          .map(node => ({
-            ...node,
-            url: node.category === "Education" || node.category === "Experience"
-              ? "/experience/"
-              : paperUrls[node.id] || node.url
-          }));
-
-        const centre = isMobile ? { x: 300, y: 360 } : { x: 500, y: 265 };
-        const compactNodes = [{
-          id: "albert",
-          label: "Albert Fradera Sola",
-          category: "Experience",
-          years: "Computational proteomics scientist",
-          title: "A career in connected data",
-          description: "Every education, experience, and Shiny application node is included from the same dataset as the full career network. Selected papers show where those strands produced published work.",
-          x: centre.x,
-          y: centre.y,
-          central: true
-        }, ...sourceNodes];
-
-        const groups = Object.fromEntries(
-          Object.keys(categories).map(category => [category, compactNodes
-            .filter(node => node.category === category && !node.central)
-            .sort((a, b) => a.year - b.year)])
-        );
-
-        function distributeHorizontally(list, startX, endX, y) {
-          list.forEach((node, index) => {
-            node.x = list.length === 1 ? (startX + endX) / 2 : startX + (endX - startX) * index / (list.length - 1);
-            node.y = y;
-          });
-        }
-
-        function distributeVertically(list, x, startY, endY) {
-          list.forEach((node, index) => {
-            node.x = x;
-            node.y = list.length === 1 ? (startY + endY) / 2 : startY + (endY - startY) * index / (list.length - 1);
-          });
-        }
-
-        if (isMobile) {
-          distributeHorizontally(groups.Education, 90, 510, 80);
-          distributeHorizontally(groups.Experience, 70, 530, 650);
-          distributeVertically(groups["Shiny apps"], 165, 215, 475);
-          distributeVertically(groups.Papers, 435, 215, 475);
-        } else {
-          distributeHorizontally(groups.Education, 130, 470, 82);
-          distributeHorizontally(groups.Experience, 95, 775, 455);
-          distributeVertically(groups["Shiny apps"], 710, 105, 325);
-          distributeVertically(groups.Papers, 900, 105, 325);
-        }
-
-        const compactById = new Map(compactNodes.map(node => [node.id, node]));
-        const compactIds = new Set(compactById.keys());
-        const compactEdges = edges
-          .filter(edge => compactIds.has(edge.source) && compactIds.has(edge.target))
-          .map(edge => ({ ...edge }));
-        compactEdges.push(
-          { source: "albert", target: "dkfz", type: "related" },
-          { source: "albert", target: "phd", type: "related" }
-        );
-
-        const laneLabels = isMobile
-          ? [["Education", 28, 35], ["Shiny apps", 105, 170], ["Selected papers", 375, 170], ["Experience", 28, 605]]
-          : [["Education", 55, 38], ["Shiny apps", 650, 52], ["Selected papers", 840, 52], ["Experience", 55, 410]];
-        laneLabels.forEach(([text, x, y]) => {
-          const label = svgEl("text", { x, y, class: "compact-lane-label" });
-          label.textContent = text;
-          axesLayer.append(label);
+        Object.entries(appPaperLinks).forEach(([app, paper]) => {
+          result.push({ source: app, target: paper, year: currentYear, type: "app" });
         });
 
-        compactEdges.forEach(edge => {
-          const source = compactById.get(edge.source);
-          const target = compactById.get(edge.target);
-          const line = svgEl("line", {
-            x1: source.x,
-            y1: source.y,
-            x2: target.x,
-            y2: target.y,
-            class: `edge ${edge.type || "related"}`
-          });
-          edge.el = line;
-          edgesLayer.append(line);
-        });
-
-        function updateCompactSelection(selectedId) {
-          compactNodes.forEach(node => {
-            const connected = compactEdges.some(edge =>
-              (edge.source === selectedId && edge.target === node.id) ||
-              (edge.target === selectedId && edge.source === node.id));
-            node.el.classList.toggle("selected", node.id === selectedId);
-            node.el.classList.toggle("dimmed", Boolean(selectedId) && node.id !== selectedId && !connected);
-          });
-          compactEdges.forEach(edge => {
-            const active = selectedId && (edge.source === selectedId || edge.target === selectedId);
-            edge.el.classList.toggle("active", Boolean(active));
-            edge.el.classList.toggle("dimmed", Boolean(selectedId) && !active);
-          });
-        }
-
-        function showCompactDetails(node, selected = false) {
-          document.querySelector("#detail-title").textContent = node.title;
-          document.querySelector("#detail-meta").textContent = `${node.years} · ${node.central ? "Career overview" : node.category}`;
-          document.querySelector("#detail-description").textContent = node.description;
-          const detailLink = document.querySelector("#detail-link");
-          detailLink.hidden = !node.url;
-          if (node.url) {
-            detailLink.href = node.url;
-            detailLink.target = node.url.startsWith("/") ? "_top" : "_blank";
-            detailLink.textContent = node.category === "Shiny apps" ? "Open dashboard" : "Explore this work";
-          }
-          if (selected) updateCompactSelection(node.id === "albert" ? null : node.id);
-        }
-
-        compactNodes.forEach(node => {
-          const group = svgEl("g", {
-            class: `node signature-node${node.central ? " central" : ""}`,
-            tabindex: "0",
-            role: "button",
-            "aria-label": `${node.title}, ${node.years}`,
-            transform: `translate(${node.x} ${node.y})`
-          });
-          if (node.central) group.append(svgEl("circle", { r: 31, class: "signature-halo" }));
-          const circle = svgEl("circle", {
-            r: node.central ? 19 : 11,
-            fill: node.central ? "#174e75" : categories[node.category].color
-          });
-          let labelX = 0;
-          let labelY = 27;
-          let anchor = "middle";
-          if (node.category === "Experience") labelY = -18;
-          if (node.category === "Shiny apps") { labelX = -17; labelY = 4; anchor = "end"; }
-          if (node.category === "Papers") { labelX = 17; labelY = 4; anchor = "start"; }
-          if (node.central) { labelX = 0; labelY = 49; anchor = "middle"; }
-          const label = svgEl("text", { x: labelX, y: labelY, "text-anchor": anchor });
-          label.textContent = node.label;
-          group.append(circle, label);
-          group.addEventListener("mouseenter", () => showCompactDetails(node));
-          group.addEventListener("focus", () => showCompactDetails(node));
-          group.addEventListener("click", event => {
-            event.stopPropagation();
-            state.selected = state.selected === node.id ? null : node.id;
-            if (state.selected) showCompactDetails(node, true);
-            else {
-              updateCompactSelection(null);
-              showCompactDetails(compactById.get("albert"));
-            }
-          });
-          group.addEventListener("keydown", event => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              group.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-            }
-          });
-          node.el = group;
-          nodesLayer.append(group);
-        });
-
-        svg.addEventListener("click", () => {
-          state.selected = null;
-          updateCompactSelection(null);
-          showCompactDetails(compactById.get("albert"));
-        });
-        showCompactDetails(compactById.get("albert"));
+        return result;
       }
 
-      if (compactMode) {
-        renderCompactNetwork();
-        return;
-      }
+      const edges = buildEdges(nodes);
+      const svgElement = document.querySelector("#cv-network");
+      const bounds = svgElement.getBoundingClientRect();
+      const width = Math.max(bounds.width, 320);
+      const height = Math.max(bounds.height, compactMode ? 430 : 620);
+      const svg = d3.select(svgElement).attr("viewBox", `0 0 ${width} ${height}`);
+      const graph = svg.append("g");
 
-      const yearX = year => 90 + ((year - 2009) / (2026 - 2009)) * 830;
-      const laneOffsets = {
-        "Shiny apps": [-18, 0, 18],
-        Experience: [-16, 0, 16],
-        Education: [-14, 0, 14],
-        Papers: [-32, -16, 0, 16, 32]
-      };
+      const link = graph
+        .selectAll("line")
+        .data(edges)
+        .enter()
+        .append("line")
+        .attr("class", edge => `edge ${edge.type}`)
+        .attr("stroke", edge => edge.type === "sequence" ? "#355a72" : "#93a6b2")
+        .attr("stroke-width", edge => edge.type === "sequence" ? 1.8 : 0.9)
+        .attr("stroke-opacity", edge => edge.type === "sequence" ? 0.86 : 0.58)
+        .attr("stroke-dasharray", edge => edge.type === "sequence" ? null : "4,4");
 
-      function resetNodePositions() {
-        const categoryCounts = {};
-        nodes.forEach(node => {
-          const index = categoryCounts[node.category] || 0;
-          const offsets = laneOffsets[node.category];
-          node.x = yearX(node.year);
-          node.y = categories[node.category].lane + offsets[index % offsets.length];
-          categoryCounts[node.category] = index + 1;
-        });
-      }
+      const node = graph
+        .selectAll("g")
+        .data(nodes)
+        .enter()
+        .append("g")
+        .attr("class", "node")
+        .attr("tabindex", 0)
+        .attr("role", "button")
+        .attr("aria-label", item => `${item.category}: ${item.title}`);
 
-      resetNodePositions();
+      node
+        .append("circle")
+        .attr("r", compactMode ? 7 : 8)
+        .attr("fill", item => colors[item.category]);
 
-      function svgEl(name, attributes = {}) {
-        const el = document.createElementNS(ns, name);
-        Object.entries(attributes).forEach(([key, value]) => el.setAttribute(key, value));
-        return el;
-      }
+      node
+        .filter(item => item.category === "Experience")
+        .append("text")
+        .attr("class", "experience-label")
+        .attr("x", item => item.labelSide === "left" ? (compactMode ? -11 : -13) : (compactMode ? 11 : 13))
+        .attr("y", 5)
+        .attr("text-anchor", item => item.labelSide === "left" ? "end" : "start")
+        .text(item => item.label);
 
-      function drawAxes() {
-        [2010, 2014, 2018, 2022, 2026].forEach(year => {
-          const x = yearX(year);
-          axesLayer.append(svgEl("line", { x1: x, y1: 56, x2: x, y2: 466, class: "axis-line" }));
-          const label = svgEl("text", { x, y: 38, class: "axis-label" });
-          label.textContent = year === 2026 ? "present" : year;
-          axesLayer.append(label);
-        });
-        Object.entries(categories).forEach(([name, category]) => {
-          const label = svgEl("text", { x: 18, y: category.lane - 34, class: "lane-label" });
-          label.textContent = name;
-          axesLayer.append(label);
-        });
-      }
+      node
+        .append("title")
+        .text(item => `${item.category}\n${item.title}\n${item.start === item.end ? item.start : `${item.start}–${item.end === currentYear ? "present" : item.end}`}`);
 
-      function drawFilters() {
-        Object.entries(categories).forEach(([name, category]) => {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.dataset.category = name;
-          button.setAttribute("aria-pressed", "true");
-          button.innerHTML = `<span class="filter-dot" style="--dot:${category.color}"></span>${name}`;
-          button.addEventListener("click", () => {
-            activeCategories.has(name) ? activeCategories.delete(name) : activeCategories.add(name);
-            button.setAttribute("aria-pressed", String(activeCategories.has(name)));
-            state.selected = null;
-            update();
-            showDefaultDetails();
-          });
-          filters.append(button);
-        });
-      }
+      const simulation = d3.forceSimulation(nodes)
+        .force("link", d3.forceLink(edges)
+          .id(item => item.id)
+          .distance(edge => edge.type === "sequence" ? 75 : 50)
+          .strength(edge => edge.type === "sequence" ? 0.7 : 0.45))
+        .force("charge", d3.forceManyBody().strength(-90))
+        .force("collision", d3.forceCollide()
+          .radius(item => item.category === "Experience" ? 52 : 11)
+          .strength(0.85))
+        .force("center", d3.forceCenter(width / 2, height / 2))
+        .on("tick", ticked);
 
-      function drawEdges() {
+      node.call(drag(simulation));
+
+      svg.call(d3.zoom()
+        .extent([[0, 0], [width, height]])
+        .scaleExtent([0.7, 8])
+        .on("zoom", () => graph.attr("transform", d3.event.transform)));
+
+      node
+        .on("mouseenter focus", focusNode)
+        .on("mouseleave blur", clearFocus);
+
+      function focusNode(selected) {
+        const neighbourIds = new Set([selected.id]);
         edges.forEach(edge => {
-          const line = svgEl("line", { class: `edge ${edge.type}` });
-          line.dataset.source = edge.source;
-          line.dataset.target = edge.target;
-          edge.el = line;
-          edgesLayer.append(line);
-        });
-      }
-
-      function drawNodes() {
-        nodes.forEach(node => {
-          const group = svgEl("g", { class: "node", tabindex: "0", role: "button", "aria-label": `${node.title}, ${node.years}` });
-          group.dataset.id = node.id;
-          const circle = svgEl("circle", { r: 10, fill: categories[node.category].color });
-          const alignLeft = node.year >= 2025.4;
-          const label = svgEl("text", { x: alignLeft ? -16 : 16, y: 4, "text-anchor": alignLeft ? "end" : "start" });
-          label.textContent = node.label;
-          group.append(circle, label);
-          group.addEventListener("click", event => { event.stopPropagation(); selectNode(node.id); });
-          group.addEventListener("keydown", event => {
-            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectNode(node.id); }
-          });
-          group.addEventListener("pointerdown", event => startNodeDrag(event, node));
-          node.el = group;
-          nodesLayer.append(group);
-        });
-      }
-
-      function update() {
-        nodes.forEach(node => {
-          const visible = activeCategories.has(node.category);
-          const connected = state.selected && edges.some(edge =>
-            (edge.source === state.selected && edge.target === node.id) ||
-            (edge.target === state.selected && edge.source === node.id));
-          node.el.setAttribute("transform", `translate(${node.x} ${node.y})`);
-          node.el.classList.toggle("hidden", !visible);
-          node.el.classList.toggle("selected", node.id === state.selected);
-          node.el.classList.toggle("dimmed", Boolean(state.selected) && node.id !== state.selected && !connected);
+          const sourceId = typeof edge.source === "object" ? edge.source.id : edge.source;
+          const targetId = typeof edge.target === "object" ? edge.target.id : edge.target;
+          if (sourceId === selected.id) neighbourIds.add(targetId);
+          if (targetId === selected.id) neighbourIds.add(sourceId);
         });
 
-        edges.forEach(edge => {
-          const source = byId.get(edge.source);
-          const target = byId.get(edge.target);
-          const visible = activeCategories.has(source.category) && activeCategories.has(target.category);
-          edge.el.setAttribute("x1", source.x);
-          edge.el.setAttribute("y1", source.y);
-          edge.el.setAttribute("x2", target.x);
-          edge.el.setAttribute("y2", target.y);
-          edge.el.style.display = visible ? "" : "none";
-          const active = state.selected && (edge.source === state.selected || edge.target === state.selected);
-          edge.el.classList.toggle("active", Boolean(active));
-          edge.el.classList.toggle("dimmed", Boolean(state.selected) && !active);
-        });
-        applyCamera();
+        node
+          .classed("is-neighbour", item => neighbourIds.has(item.id))
+          .classed("is-muted", item => !neighbourIds.has(item.id));
+        link
+          .classed("is-neighbour", edge => edge.source.id === selected.id || edge.target.id === selected.id)
+          .classed("is-muted", edge => edge.source.id !== selected.id && edge.target.id !== selected.id);
       }
 
-      function selectNode(id) {
-        state.selected = state.selected === id ? null : id;
-        update();
-        if (!state.selected) return showDefaultDetails();
-        const node = byId.get(id);
-        document.querySelector("#detail-title").textContent = node.title;
-        document.querySelector("#detail-meta").textContent = `${node.years} · ${node.category}`;
-        document.querySelector("#detail-description").textContent = node.description;
-        const detailLink = document.querySelector("#detail-link");
-        detailLink.hidden = !node.url;
-        if (node.url) detailLink.href = node.url;
+      function clearFocus() {
+        node.classed("is-neighbour", false).classed("is-muted", false);
+        link.classed("is-neighbour", false).classed("is-muted", false);
       }
 
-      function showDefaultDetails() {
-        document.querySelector("#detail-title").textContent = "Explore the network";
-        document.querySelector("#detail-meta").textContent = "2009–present · Shiny apps, experience, education, and papers";
-        document.querySelector("#detail-description").textContent = "Choose a node to see how an app, position, degree, or paper fits into the wider career trajectory. Connected nodes are highlighted automatically.";
-        document.querySelector("#detail-link").hidden = true;
+      function ticked() {
+        link
+          .attr("x1", edge => edge.source.x)
+          .attr("y1", edge => edge.source.y)
+          .attr("x2", edge => edge.target.x)
+          .attr("y2", edge => edge.target.y);
+        node.attr("transform", item => `translate(${item.x},${item.y})`);
       }
 
-      function startNodeDrag(event, node) {
-        event.stopPropagation();
-        node.el.setPointerCapture(event.pointerId);
-        state.drag = { node, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, x: node.x, y: node.y };
-        node.el.addEventListener("pointermove", dragNode);
-        node.el.addEventListener("pointerup", endNodeDrag, { once: true });
-        node.el.addEventListener("pointercancel", endNodeDrag, { once: true });
+      function drag(forceSimulation) {
+        function dragstarted(item) {
+          if (!d3.event.active) forceSimulation.alphaTarget(0.3).restart();
+          item.fx = item.x;
+          item.fy = item.y;
+        }
+
+        function dragged(item) {
+          item.fx = d3.event.x;
+          item.fy = d3.event.y;
+        }
+
+        function dragended(item) {
+          if (!d3.event.active) forceSimulation.alphaTarget(0);
+          item.fx = null;
+          item.fy = null;
+        }
+
+        return d3.drag()
+          .on("start", dragstarted)
+          .on("drag", dragged)
+          .on("end", dragended);
       }
-
-      function dragNode(event) {
-        if (!state.drag || event.pointerId !== state.drag.pointerId) return;
-        const rect = svg.getBoundingClientRect();
-        const factorX = 1000 / rect.width / state.scale;
-        const factorY = 500 / rect.height / state.scale;
-        state.drag.node.x = state.drag.x + (event.clientX - state.drag.startX) * factorX;
-        state.drag.node.y = state.drag.y + (event.clientY - state.drag.startY) * factorY;
-        update();
-      }
-
-      function endNodeDrag(event) {
-        if (!state.drag) return;
-        state.drag.node.el.removeEventListener("pointermove", dragNode);
-        state.drag = null;
-      }
-
-      function applyCamera() {
-        camera.setAttribute("transform", `translate(${state.x} ${state.y}) scale(${state.scale})`);
-      }
-
-      svg.addEventListener("wheel", event => {
-        event.preventDefault();
-        const next = Math.max(0.7, Math.min(2.8, state.scale * (event.deltaY < 0 ? 1.12 : 0.89)));
-        const rect = svg.getBoundingClientRect();
-        const px = (event.clientX - rect.left) * 1000 / rect.width;
-        const py = (event.clientY - rect.top) * 500 / rect.height;
-        const ratio = next / state.scale;
-        state.x = px - (px - state.x) * ratio;
-        state.y = py - (py - state.y) * ratio;
-        state.scale = next;
-        applyCamera();
-      }, { passive: false });
-
-      svg.addEventListener("pointerdown", event => {
-        if (event.target.closest(".node")) return;
-        svg.setPointerCapture(event.pointerId);
-        state.pan = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, x: state.x, y: state.y };
-      });
-
-      svg.addEventListener("pointermove", event => {
-        if (!state.pan || event.pointerId !== state.pan.pointerId) return;
-        const rect = svg.getBoundingClientRect();
-        state.x = state.pan.x + (event.clientX - state.pan.startX) * 1000 / rect.width;
-        state.y = state.pan.y + (event.clientY - state.pan.startY) * 500 / rect.height;
-        applyCamera();
-      });
-
-      svg.addEventListener("pointerup", () => { state.pan = null; });
-      svg.addEventListener("click", event => { if (!event.target.closest(".node")) selectNode(state.selected); });
-
-      document.querySelector("#reset").addEventListener("click", () => {
-        state.scale = 1; state.x = 0; state.y = 0; state.selected = null;
-        resetNodePositions();
-        Object.keys(categories).forEach(name => activeCategories.add(name));
-        filters.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", "true"));
-        update(); showDefaultDetails();
-      });
-
-      drawAxes(); drawFilters(); drawEdges(); drawNodes(); update();
     })();
   </script>
 </body>

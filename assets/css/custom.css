@@ -13,6 +13,26 @@
   flex-direction: column;
 }
 
+/* Keep the profile visible while visitors explore the longer About narrative. */
+@media (min-width: 768px) {
+  #section-resume-biography-3 {
+    overflow: clip;
+  }
+
+  #section-resume-biography-3 .resume-biography {
+    overflow: visible;
+  }
+
+  #section-resume-biography-3 .md\:col-span-4 {
+    position: sticky;
+    top: calc(var(--navbar-height, 4rem) + 1.5rem);
+    align-self: start;
+    max-height: calc(100vh - var(--navbar-height, 4rem) - 3rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
 #section-resume-biography-3 .md\:col-span-8 > div:nth-child(1) {
   order: 1;
 }

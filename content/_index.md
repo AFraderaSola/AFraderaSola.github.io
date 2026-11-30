@@ -34,12 +34,12 @@ sections:
 
         <div class="signature-network-block">
           <div class="signature-network-intro">
-            <span class="signature-network-kicker">Interactive career constellation</span>
+            <span class="signature-network-kicker">Interactive career network</span>
             <h3>A career in connected data</h3>
-            <p>Explore the complete education and experience path, every Shiny application, and selected connected papers. Select a node for context, or open the full network for the complete publication timeline.</p>
+            <p>Solid links trace successive education and experience stages. Dashed links connect overlapping education and experience, attach papers to the stages in which they were produced, and connect each Shiny app only to its associated paper.</p>
           </div>
 
-          <iframe class="signature-network-frame" src="/network/?compact=1" title="A compact interactive constellation of Albert Fradera Sola's career" loading="eager"></iframe>
+          <iframe class="signature-network-frame" src="/network/?compact=1" title="Albert Fradera Sola's interactive career network" loading="eager"></iframe>
 
           <div class="signature-network-footer">
             <div class="signature-network-legend" aria-label="Network categories">
@@ -48,7 +48,7 @@ sections:
               <span style="--legend-color:#c94c4c">Papers</span>
               <span style="--legend-color:#168f87">Shiny apps</span>
             </div>
-            <a href="/career-network/">Explore the complete career network</a>
+            <a href="/network/" target="_blank" rel="noopener">Open full-screen view</a>
           </div>
         </div>
 
