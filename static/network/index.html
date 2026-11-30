@@ -150,6 +150,7 @@
 
     .compact svg { min-height: 330px; }
     .compact .orbit { fill: none; stroke: #dfe9ee; stroke-width: 1; stroke-dasharray: 3 7; }
+    .compact .compact-lane-label { fill: #6f8492; font-size: 12px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
     .compact .edge { stroke-width: 1.8; opacity: 0.78; }
     .compact .edge.active { stroke-width: 3; }
     .compact .node circle { stroke-width: 3; }
@@ -298,43 +299,89 @@
 
       function renderCompactNetwork() {
         document.querySelector(".toolbar").hidden = true;
-        document.querySelector("#network-desc").textContent = "A curated constellation connecting selected experience, education, papers, and Shiny applications.";
+        document.querySelector("#network-desc").textContent = "A reproducible constellation containing every education, experience, and Shiny application node, plus selected connected papers.";
 
-        const compactNodes = [
-          {
-            id: "albert",
-            label: "Albert Fradera Sola",
-            category: "Experience",
-            years: "Computational proteomics scientist",
-            title: "A career in connected data",
-            description: "Select a node to trace connections between research roles, publications, education, and interactive scientific resources.",
-            x: 500,
-            y: 238,
-            central: true
-          },
-          { ...byId.get("phd"), x: 500, y: 65, url: "/experience/" },
-          { ...byId.get("imb"), x: 245, y: 145, url: "/experience/" },
-          { ...byId.get("fli"), x: 185, y: 285, url: "/experience/" },
-          { ...byId.get("dkfz"), x: 350, y: 425, url: "/experience/" },
-          { ...byId.get("rine-app"), x: 755, y: 100 },
-          { ...byId.get("rbp-paper"), x: 855, y: 205, url: "/publications/2023-rbp/" },
-          { ...byId.get("leishmania-app"), x: 810, y: 310 },
-          { ...byId.get("leishmania-paper"), x: 710, y: 425, url: "/publications/2026-leishmania/" },
-          { ...byId.get("tetrahymena-app"), x: 510, y: 410 },
-          { ...byId.get("tetrahymena-paper"), x: 930, y: 410, url: "/publications/2026-tetrahymena-ddr/" }
-        ];
+        const isMobile = window.matchMedia("(max-width: 680px)").matches;
+        svg.setAttribute("viewBox", isMobile ? "0 0 600 720" : "0 0 1000 520");
+
+        const selectedPaperIds = new Set(["rbp-paper", "leishmania-paper", "tetrahymena-paper"]);
+        const paperUrls = {
+          "rbp-paper": "/publications/2023-rbp/",
+          "leishmania-paper": "/publications/2026-leishmania/",
+          "tetrahymena-paper": "/publications/2026-tetrahymena-ddr/"
+        };
+        const includedCategories = new Set(["Education", "Experience", "Shiny apps"]);
+        const sourceNodes = nodes
+          .filter(node => includedCategories.has(node.category) || selectedPaperIds.has(node.id))
+          .map(node => ({
+            ...node,
+            url: node.category === "Education" || node.category === "Experience"
+              ? "/experience/"
+              : paperUrls[node.id] || node.url
+          }));
+
+        const centre = isMobile ? { x: 300, y: 360 } : { x: 500, y: 265 };
+        const compactNodes = [{
+          id: "albert",
+          label: "Albert Fradera Sola",
+          category: "Experience",
+          years: "Computational proteomics scientist",
+          title: "A career in connected data",
+          description: "Every education, experience, and Shiny application node is included from the same dataset as the full career network. Selected papers show where those strands produced published work.",
+          x: centre.x,
+          y: centre.y,
+          central: true
+        }, ...sourceNodes];
+
+        const groups = Object.fromEntries(
+          Object.keys(categories).map(category => [category, compactNodes
+            .filter(node => node.category === category && !node.central)
+            .sort((a, b) => a.year - b.year)])
+        );
+
+        function distributeHorizontally(list, startX, endX, y) {
+          list.forEach((node, index) => {
+            node.x = list.length === 1 ? (startX + endX) / 2 : startX + (endX - startX) * index / (list.length - 1);
+            node.y = y;
+          });
+        }
+
+        function distributeVertically(list, x, startY, endY) {
+          list.forEach((node, index) => {
+            node.x = x;
+            node.y = list.length === 1 ? (startY + endY) / 2 : startY + (endY - startY) * index / (list.length - 1);
+          });
+        }
+
+        if (isMobile) {
+          distributeHorizontally(groups.Education, 90, 510, 80);
+          distributeHorizontally(groups.Experience, 70, 530, 650);
+          distributeVertically(groups["Shiny apps"], 165, 215, 475);
+          distributeVertically(groups.Papers, 435, 215, 475);
+        } else {
+          distributeHorizontally(groups.Education, 130, 470, 82);
+          distributeHorizontally(groups.Experience, 95, 775, 455);
+          distributeVertically(groups["Shiny apps"], 710, 105, 325);
+          distributeVertically(groups.Papers, 900, 105, 325);
+        }
 
         const compactById = new Map(compactNodes.map(node => [node.id, node]));
-        const compactEdges = [
-          ["albert", "phd"], ["albert", "imb"], ["albert", "fli"], ["albert", "dkfz"],
-          ["imb", "fli"], ["fli", "dkfz"],
-          ["imb", "rine-app"], ["rine-app", "rbp-paper"],
-          ["fli", "leishmania-app"], ["leishmania-app", "leishmania-paper"],
-          ["fli", "tetrahymena-app"], ["tetrahymena-app", "tetrahymena-paper"]
-        ].map(([source, target]) => ({ source, target }));
+        const compactIds = new Set(compactById.keys());
+        const compactEdges = edges
+          .filter(edge => compactIds.has(edge.source) && compactIds.has(edge.target))
+          .map(edge => ({ ...edge }));
+        compactEdges.push(
+          { source: "albert", target: "dkfz", type: "related" },
+          { source: "albert", target: "phd", type: "related" }
+        );
 
-        [125, 225].forEach(radius => {
-          axesLayer.append(svgEl("circle", { cx: 500, cy: 238, r: radius, class: "orbit" }));
+        const laneLabels = isMobile
+          ? [["Education", 28, 35], ["Shiny apps", 105, 170], ["Selected papers", 375, 170], ["Experience", 28, 605]]
+          : [["Education", 55, 38], ["Shiny apps", 650, 52], ["Selected papers", 840, 52], ["Experience", 55, 410]];
+        laneLabels.forEach(([text, x, y]) => {
+          const label = svgEl("text", { x, y, class: "compact-lane-label" });
+          label.textContent = text;
+          axesLayer.append(label);
         });
 
         compactEdges.forEach(edge => {
@@ -345,7 +392,7 @@
             y1: source.y,
             x2: target.x,
             y2: target.y,
-            class: "edge related"
+            class: `edge ${edge.type || "related"}`
           });
           edge.el = line;
           edgesLayer.append(line);
@@ -393,11 +440,13 @@
             r: node.central ? 19 : 11,
             fill: node.central ? "#174e75" : categories[node.category].color
           });
-          let labelX = node.x > 610 ? -17 : 17;
-          let labelY = 4;
-          let anchor = node.x > 610 ? "end" : "start";
+          let labelX = 0;
+          let labelY = 27;
+          let anchor = "middle";
+          if (node.category === "Experience") labelY = -18;
+          if (node.category === "Shiny apps") { labelX = -17; labelY = 4; anchor = "end"; }
+          if (node.category === "Papers") { labelX = 17; labelY = 4; anchor = "start"; }
           if (node.central) { labelX = 0; labelY = 49; anchor = "middle"; }
-          if (node.id === "phd") { labelX = 0; labelY = -20; anchor = "middle"; }
           const label = svgEl("text", { x: labelX, y: labelY, "text-anchor": anchor });
           label.textContent = node.label;
           group.append(circle, label);

@@ -36,7 +36,7 @@ sections:
           <div class="signature-network-intro">
             <span class="signature-network-kicker">Interactive career constellation</span>
             <h3>A career in connected data</h3>
-            <p>Explore how selected research roles, publications, and scientific applications connect. Select a node for context, or open the complete network for the full timeline.</p>
+            <p>Explore the complete education and experience path, every Shiny application, and selected connected papers. Select a node for context, or open the full network for the complete publication timeline.</p>
           </div>
 
           <iframe class="signature-network-frame" src="/network/?compact=1" title="A compact interactive constellation of Albert Fradera Sola's career" loading="eager"></iframe>
