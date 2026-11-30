@@ -105,6 +105,30 @@
       font-size: 13px;
     }
 
+    .network-tooltip {
+      position: absolute;
+      z-index: 2;
+      max-width: min(280px, calc(100% - 32px));
+      padding: 9px 11px;
+      border: 1px solid rgba(201, 216, 225, 0.96);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 8px 24px rgba(23, 48, 66, 0.14);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.35;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, calc(-100% - 12px));
+      transition: opacity 120ms ease;
+    }
+
+    .network-tooltip strong,
+    .network-tooltip span { display: block; }
+    .network-tooltip strong { font-weight: 700; }
+    .network-tooltip span { margin-top: 2px; color: var(--muted); }
+    .network-tooltip.is-visible { opacity: 1; }
+
     body.compact main,
     body.compact svg { min-height: 430px; }
 
@@ -133,6 +157,10 @@
       <span><i style="--dot:var(--experience)"></i>Experience</span>
       <span><i style="--dot:var(--education)"></i>Education</span>
       <span><i style="--dot:var(--papers)"></i>Papers</span>
+    </div>
+    <div class="network-tooltip" role="status" aria-live="polite">
+      <strong></strong>
+      <span></span>
     </div>
   </main>
 
@@ -237,6 +265,17 @@
       const height = Math.max(bounds.height, compactMode ? 430 : 620);
       const svg = d3.select(svgElement).attr("viewBox", `0 0 ${width} ${height}`);
       const graph = svg.append("g");
+      const tooltip = d3.select(".network-tooltip");
+
+      // Give the force simulation the same balanced starting point on every visit.
+      const initialRadius = Math.min(width, height) * 0.24;
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      nodes.forEach((item, index) => {
+        const ring = 0.35 + 0.65 * Math.sqrt((index + 1) / nodes.length);
+        const angle = index * goldenAngle;
+        item.x = width / 2 + Math.cos(angle) * initialRadius * ring;
+        item.y = height / 2 + Math.sin(angle) * initialRadius * ring;
+      });
 
       const link = graph
         .selectAll("line")
@@ -261,7 +300,15 @@
 
       node
         .append("circle")
-        .attr("r", compactMode ? 7 : 8)
+        .attr("r", item => {
+          const radii = {
+            Experience: 9,
+            Education: 8,
+            "Shiny apps": 7.5,
+            Papers: 6.5
+          };
+          return radii[item.category] - (compactMode ? 0.5 : 0);
+        })
         .attr("fill", item => colors[item.category]);
 
       node
@@ -272,10 +319,6 @@
         .attr("y", 5)
         .attr("text-anchor", item => item.labelSide === "left" ? "end" : "start")
         .text(item => item.label);
-
-      node
-        .append("title")
-        .text(item => `${item.category}\n${item.title}\n${item.start === item.end ? item.start : `${item.start}–${item.end === currentYear ? "present" : item.end}`}`);
 
       const simulation = d3.forceSimulation(nodes)
         .force("link", d3.forceLink(edges)
@@ -291,14 +334,28 @@
 
       node.call(drag(simulation));
 
-      svg.call(d3.zoom()
+      const zoom = d3.zoom()
         .extent([[0, 0], [width, height]])
         .scaleExtent([0.7, 8])
-        .on("zoom", () => graph.attr("transform", d3.event.transform)));
+        .on("zoom", () => graph.attr("transform", d3.event.transform));
+
+      svg.call(zoom);
+
+      // Settle and frame the graph synchronously so its first frame is reproducible.
+      simulation.stop();
+      for (let tick = 0; tick < 300; tick += 1) simulation.tick();
+      ticked();
+      fitGraph();
 
       node
-        .on("mouseenter focus", focusNode)
-        .on("mouseleave blur", clearFocus);
+        .on("mouseenter focus", function(selected) {
+          focusNode(selected);
+          showTooltip(selected, this);
+        })
+        .on("mouseleave blur", function() {
+          clearFocus();
+          hideTooltip();
+        });
 
       function focusNode(selected) {
         const neighbourIds = new Set([selected.id]);
@@ -320,6 +377,44 @@
       function clearFocus() {
         node.classed("is-neighbour", false).classed("is-muted", false);
         link.classed("is-neighbour", false).classed("is-muted", false);
+      }
+
+      function showTooltip(item, element) {
+        const networkBounds = document.querySelector("main").getBoundingClientRect();
+        const nodeBounds = element.getBoundingClientRect();
+        const dates = item.start === item.end
+          ? item.start
+          : `${item.start}–${item.end === currentYear ? "present" : item.end}`;
+
+        tooltip
+          .style("left", `${nodeBounds.left - networkBounds.left + nodeBounds.width / 2}px`)
+          .style("top", `${nodeBounds.top - networkBounds.top}px`)
+          .classed("is-visible", true);
+        tooltip.select("strong").text(item.title);
+        tooltip.select("span").text(`${item.category} · ${dates}`);
+      }
+
+      function hideTooltip() {
+        tooltip.classed("is-visible", false);
+      }
+
+      function fitGraph() {
+        const box = graph.node().getBBox();
+        if (!box.width || !box.height) return;
+
+        const horizontalPadding = Math.max(compactMode ? 28 : 54, width * 0.1);
+        const verticalPadding = Math.max(compactMode ? 26 : 64, height * (compactMode ? 0.1 : 0.14));
+        const availableWidth = Math.max(width - horizontalPadding * 2, 1);
+        const availableHeight = Math.max(height - verticalPadding * 2, 1);
+        const scale = Math.min(
+          availableWidth / box.width,
+          availableHeight / box.height
+        );
+        const translateX = width / 2 - scale * (box.x + box.width / 2);
+        const translateY = height / 2 - scale * (box.y + box.height / 2);
+        const fitted = d3.zoomIdentity.translate(translateX, translateY).scale(scale);
+
+        svg.call(zoom.transform, fitted);
       }
 
       function ticked() {
