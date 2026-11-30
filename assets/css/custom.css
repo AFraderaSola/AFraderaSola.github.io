@@ -132,15 +132,21 @@
   border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent);
 }
 
-.signature-network-footer > a {
+.signature-network-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+
+.signature-network-actions a {
   color: #174e75;
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
 }
 
-.signature-network-footer > a:hover,
-.signature-network-footer > a:focus-visible {
+.signature-network-actions a:hover,
+.signature-network-actions a:focus-visible {
   color: #168f87;
   text-decoration: underline;
 }
@@ -441,6 +447,16 @@
   border-radius: 1rem;
   background: #f7fafc;
   box-shadow: 0 22px 55px -38px rgba(18, 54, 78, 0.65);
+}
+
+.career-network-frame.career-network-frame--article {
+  position: static;
+  left: auto;
+  width: 100%;
+  max-width: 100%;
+  min-height: 680px;
+  margin: 2rem 0 0.75rem;
+  transform: none;
 }
 
 .network-fallback {

@@ -49,19 +49,19 @@ sections:
           </article>
 
           <article class="case-study-card">
-            <span class="case-study-kicker">Method evaluation</span>
-            <h3>RNA-seq differential-expression scoring</h3>
-            <p><strong>Challenge.</strong> Compare differential-expression methods without reducing performance to a single opaque ranking.</p>
-            <p><strong>Contribution.</strong> Developed a structured scoring framework and visual approach for interpreting method behaviour across criteria.</p>
-            <a href="/projects/rnaseq-scoring/">View case study</a>
-          </article>
-
-          <article class="case-study-card">
             <span class="case-study-kicker">Interactive CV</span>
             <h3>A career in connected data</h3>
             <p><strong>Idea.</strong> Publications, applications, education, and research roles are more informative when their connections are visible.</p>
             <p><strong>Output.</strong> An interactive network generated as a complementary, exploratory layer to the conventional CV.</p>
             <a href="/career-network/">Explore the network</a>
+          </article>
+
+          <article class="case-study-card">
+            <span class="case-study-kicker">Method evaluation</span>
+            <h3>RNA-seq differential-expression scoring</h3>
+            <p><strong>Challenge.</strong> Compare differential-expression methods without reducing performance to a single opaque ranking.</p>
+            <p><strong>Contribution.</strong> Developed a structured scoring framework and visual approach for interpreting method behaviour across criteria.</p>
+            <a href="/projects/rnaseq-scoring/">View case study</a>
           </article>
         </div>
 

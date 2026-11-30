@@ -1,6 +1,6 @@
 ---
 title: Multi-omics analysis of lung adenocarcinoma
-date: 2025-07-01
+date: 2026-06-24
 summary: Integrating tissue, plasma, proteomic, phosphoproteomic, and clinical data from a deeply characterized lung adenocarcinoma cohort.
 tags:
   - Proteomics
@@ -20,6 +20,10 @@ The project asks how molecular measurements collected across complementary sampl
 can be analysed together without losing the biological and clinical context of each
 measurement. Because the study is ongoing, this page focuses on the analytical strategy
 and the computational techniques rather than unpublished findings.
+
+After the 2026 DZL Annual Meeting in Wiesbaden, I was inspired to explain more of the
+analytical thinking behind this ongoing work. This case study therefore shares the
+strategy and techniques without disclosing unpublished results.
 
 ## Building comparable molecular profiles
 

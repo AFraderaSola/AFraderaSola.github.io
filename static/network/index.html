@@ -124,7 +124,7 @@
   <main aria-label="Interactive CV network">
     <svg id="cv-network" role="img" aria-labelledby="network-title network-description">
       <title id="network-title">Albert Fradera Sola's interactive CV network</title>
-      <desc id="network-description">Education and experience form successive paths and connect where they overlap; papers connect to overlapping stages, and each Shiny app connects only to its associated paper.</desc>
+      <desc id="network-description">Education and experience form successive paths and connect where they overlap; papers connect to overlapping stages, and each Shiny app connects to its associated paper and experience.</desc>
     </svg>
 
     <p class="hint">Hover to highlight · drag nodes · scroll to zoom</p>
@@ -216,13 +216,15 @@
             });
           });
 
-        const appPaperLinks = {
-          "rine-app": "rbp-paper",
-          "leishmania-app": "leishmania-paper",
-          "tetrahymena-app": "tetrahymena-paper"
+        const appLinks = {
+          "rine-app": ["rbp-paper", "imb"],
+          "leishmania-app": ["leishmania-paper", "fli"],
+          "tetrahymena-app": ["tetrahymena-paper", "fli"]
         };
-        Object.entries(appPaperLinks).forEach(([app, paper]) => {
-          result.push({ source: app, target: paper, year: currentYear, type: "app" });
+        Object.entries(appLinks).forEach(([app, targets]) => {
+          targets.forEach(target => {
+            result.push({ source: app, target, year: currentYear, type: "app" });
+          });
         });
 
         return result;

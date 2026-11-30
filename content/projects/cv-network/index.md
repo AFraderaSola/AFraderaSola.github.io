@@ -12,11 +12,13 @@ Do you want to make your CV **shine**? This project turns the dated entries of a
 CV into an interactive network. Each node represents an entry, while the links encode
 career progression and the relationship between research stages and their outputs.
 
-The project separates CV content from presentation by storing each entry as structured
-data. The same source can then support a PDF, an HTML CV, or a visualization such as this
-one.
+The original idea was inspired by Nick Strayer's
+[`datadrivencv`](https://github.com/nstrayer/datadrivencv) project, which separates CV
+content from presentation by storing each entry as structured data. The same source can
+then support a PDF, an HTML CV, or a visualization such as this one. This case study adapts
+that idea to my current website and research record.
 
-<iframe class="career-network-frame" src="/network/" title="Interactive CV network for Albert Fradera Sola"></iframe>
+<iframe class="career-network-frame career-network-frame--article" src="/network/" title="Interactive CV network for Albert Fradera Sola"></iframe>
 
 <div class="network-page-link"><a href="/network/" target="_blank" rel="noopener">Open the interactive network full screen</a></div>
 
@@ -45,7 +47,7 @@ logic but makes each edge more specific:
 - Education and experience entries form separate successive paths with solid links.
 - Education and experience connect with dashed links wherever their dates overlap.
 - Papers connect with dashed links to the education or experience stages that overlap their publication year.
-- Each Shiny application connects only to its associated paper.
+- Each Shiny application connects to its associated paper and the experience during which it was developed.
 
 ```r
 edges <- network_entries |>
@@ -70,5 +72,13 @@ the network structure visible while still allowing every entry to be inspected.
 The network can be dragged and zoomed, and its layout is allowed to emerge from the data
 rather than being manually arranged. Updating the dated entries automatically changes both
 the connections and the final shape.
+
+## Why keep the network on the website?
+
+The CV version works as a compact visual signature. The website version extends that idea:
+it includes the complete dated record, keeps the nodes interactive, and connects software
+resources back to both their scientific output and the role in which they were created.
+This makes the network more than decoration—it becomes a navigable summary of how research,
+training, publications, and reusable tools developed together.
 
 [View the source data and CV code](https://github.com/AFraderaSola/CV).
