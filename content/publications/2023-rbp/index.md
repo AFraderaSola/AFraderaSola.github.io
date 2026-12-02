@@ -14,7 +14,7 @@ date: "2023-04-18T00:00:00Z"
 hugoblox:
   ids:
     doi: 10.1093/nar/gkad245
-featured: True
+featured: true
 image:
   caption: ''
   focal_point: ""

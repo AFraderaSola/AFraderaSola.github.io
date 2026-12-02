@@ -17,13 +17,14 @@ date: "2023-07-17T00:00:00Z"
 hugoblox:
   ids:
     doi: 10.1371/journal.ppat.1011486
-featured: False
+featured: false
 image:
   caption: ''
   focal_point: ""
   preview_only: false
 # projects:
 # - RBPyeast
+summary: Quantitative proteomics and integrative analysis supporting the characterization of two proteins that connect mitochondrial DNA to the tripartite attachment complex.
 publication:
   name: PLOS Pathogens
 publication_types:

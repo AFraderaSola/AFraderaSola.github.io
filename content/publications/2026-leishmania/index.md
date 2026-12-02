@@ -9,7 +9,7 @@ authors:
   - Falk Butter
   - Christian J. Janzen
 author_notes:
-  - ''
+  - Equal contribution
   - Equal contribution
 date: '2026-02-10T00:00:00Z'
 publication_types:

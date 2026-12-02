@@ -27,13 +27,14 @@ date: "2023-12-12T00:00:00Z"
 hugoblox:
   ids:
     doi: 10.1038/s41467-023-43397-7
-featured: False
+featured: false
 image:
   caption: ''
   focal_point: ""
   preview_only: false
 # projects:
 # - RBPyeast
+summary: Quantitative analysis supporting the characterization of ZNF524 as a direct telomeric-DNA-binding protein involved in maintaining telomere integrity.
 publication:
   name: Nature Communications
 publication_types:

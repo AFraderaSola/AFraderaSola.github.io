@@ -545,6 +545,197 @@
   background: #0f3b5c;
 }
 
+/* Present the CV-selected papers as a visual entry point, then keep a uniform archive. */
+.publication-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0 2rem;
+}
+
+.publication-summary span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hb-color-background, #fff) 97%, #174e75 3%);
+  font-size: 0.88rem;
+}
+
+.publication-summary strong {
+  color: #174e75;
+  font-size: 1.05rem;
+}
+
+.featured-publication-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  width: 100%;
+  margin: 1rem 0 1.5rem;
+}
+
+.featured-publication-card {
+  --publication-accent: #168f87;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1.4rem;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--hb-color-background, #fff) 97%, var(--publication-accent) 3%);
+  box-shadow: 0 20px 46px -40px rgba(18, 54, 78, 0.78);
+}
+
+.featured-publication-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.28rem;
+  background: var(--publication-accent);
+  content: '';
+}
+
+.featured-publication-card.publication-network { --publication-accent: #76548f; }
+.featured-publication-card.publication-transcriptomics { --publication-accent: #174e75; }
+
+.featured-publication-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.featured-publication-meta span:first-child { color: var(--publication-accent); }
+
+.featured-publication-meta span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.featured-publication-card h3 {
+  margin: 0.85rem 0 0.75rem;
+  font-size: clamp(1.12rem, 1.8vw, 1.35rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.featured-publication-card p {
+  margin: 0 0 1rem;
+  color: color-mix(in srgb, currentColor 82%, transparent);
+  font-size: 0.94rem;
+  line-height: 1.58;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.publication-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: auto 0 1.15rem;
+}
+
+.publication-methods span {
+  padding: 0.32rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--publication-accent) 12%, transparent);
+  color: color-mix(in srgb, var(--publication-accent) 88%, currentColor);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.publication-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.publication-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.45rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 999px;
+  color: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.publication-actions .publication-primary {
+  border-color: var(--publication-accent);
+  background: var(--publication-accent);
+  color: #fff;
+}
+
+.publication-actions a:hover,
+.publication-actions a:focus-visible {
+  border-color: var(--publication-accent);
+  color: var(--publication-accent);
+}
+
+.publication-actions .publication-primary:hover,
+.publication-actions .publication-primary:focus-visible {
+  background: color-mix(in srgb, var(--publication-accent) 84%, #000);
+  color: #fff;
+}
+
+.publication-profile-links {
+  margin: 1.5rem 0 0;
+  text-align: center !important;
+}
+
+#publication-archive .container.max-w-3xl {
+  max-width: 64rem;
+}
+
+#publication-archive .pub-list-item {
+  margin-bottom: 0.85rem !important;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--hb-color-background, #fff) 98%, #174e75 2%);
+}
+
+#publication-archive .pub-icon { display: none; }
+
+#publication-archive .pub-list-item > a {
+  color: #174e75;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+#publication-archive .pub-list-item .flex.flex-wrap {
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+#publication-archive .pub-list-item .flex.flex-wrap > * {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .featured-publication-grid {
+    position: relative;
+    left: 50%;
+    width: min(1180px, calc(100vw - 3rem));
+    max-width: none;
+    transform: translateX(-50%);
+  }
+}
+
 @media (max-width: 720px) {
   .recruiter-strengths,
   .case-study-grid,
@@ -577,6 +768,25 @@
 
   .dashboard-grid {
     grid-template-columns: 1fr;
+  }
+
+  .featured-publication-grid {
+    position: relative;
+    left: 50%;
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100vw - 2rem);
+    max-width: none;
+    transform: translateX(-50%);
+  }
+
+  .featured-publication-meta {
+    flex-direction: column;
+  }
+
+  #publication-archive .text-3xl {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    text-align: center;
   }
 
   .career-network-frame {

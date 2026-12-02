@@ -19,7 +19,7 @@ peer_reviewed: true
 open_access: true
 abstract: A paired transcriptomic and proteomic time course across six genotoxic treatments provides a systems-level view of DNA damage response kinetics in Tetrahymena thermophila.
 summary: Longitudinal integration of more than 250 paired transcriptome and proteome measurements across six genotoxic treatments and seven time points.
-featured: true
+featured: false
 tags:
   - Proteomics
   - Transcriptomics

@@ -15,7 +15,7 @@ date: "2022-06-08T00:00:00Z"
 hugoblox:
   ids:
     doi: 10.1371/journal.ppat.1010514
-featured: False
+featured: false
 image:
   caption: 'Credit: Aldona - iStock'
   focal_point: ""

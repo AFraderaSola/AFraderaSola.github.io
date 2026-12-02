@@ -8,7 +8,7 @@ sections:
   - block: markdown
     id: network
     content:
-      title: A career in connected data
+      title: Mapping a research career
       subtitle: The CV network, updated with the current record and colours
       text: |-
         Each dated CV entry becomes a node. Education and experience are connected

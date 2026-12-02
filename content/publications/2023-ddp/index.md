@@ -17,7 +17,7 @@ date: "2023-04-29T00:00:00Z"
 hugoblox:
   ids:
     doi: 10.1016/j.isci.2023.106778
-featured: False
+featured: false
 image:
   caption: ''
   focal_point: ""
@@ -32,6 +32,7 @@ peer_reviewed: true
 open_access: true
 publishDate: "2023-04-29T00:00:00Z"
 # slides: example
+summary: Comparative quantitative proteomics and orthology-guided network analysis across 11 species to identify conserved and previously unconnected DNA-repair proteins.
 tags:
 - Proteomics
 - Comparative biology

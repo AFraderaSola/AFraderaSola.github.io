@@ -50,7 +50,7 @@ sections:
 
           <article class="case-study-card">
             <span class="case-study-kicker">Interactive CV</span>
-            <h3>A career in connected data</h3>
+            <h3>Mapping a research career</h3>
             <p><strong>Idea.</strong> Publications, applications, education, and research roles are more informative when their connections are visible.</p>
             <p><strong>Output.</strong> An interactive network generated as a complementary, exploratory layer to the conventional CV.</p>
             <a href="/career-network/">Explore the network</a>

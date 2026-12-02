@@ -35,7 +35,7 @@ sections:
         <div class="signature-network-block">
           <div class="signature-network-intro">
             <span class="signature-network-kicker">Interactive career network</span>
-            <h3>A career in connected data</h3>
+            <h3>Mapping a research career</h3>
             <p>Solid links trace successive education and experience stages. Dashed links connect overlapping education and experience, attach papers to the stages in which they were produced, and connect each Shiny app to its associated paper and research role.</p>
           </div>
 

@@ -19,7 +19,7 @@ peer_reviewed: true
 open_access: true
 abstract: Proteomic and transcriptomic analyses establish an evolutionarily conserved connection between the telomere-associated protein Zbtb48 and mitochondrial fission process 1 in zebrafish.
 summary: Bioinformatic analysis of proteomic and transcriptomic data in a zebrafish model of telomere biology.
-featured: true
+featured: false
 tags:
   - Proteomics
   - Transcriptomics
