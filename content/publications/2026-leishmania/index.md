@@ -8,9 +8,6 @@ authors:
   - Ulrike Schleicher
   - Falk Butter
   - Christian J. Janzen
-author_notes:
-  - Equal contribution
-  - Equal contribution
 date: '2026-02-10T00:00:00Z'
 publication_types:
   - article-journal
@@ -33,3 +30,17 @@ hugoblox:
     doi: 10.1371/journal.ppat.1013934
     pubmed: '41666232'
 ---
+
+## My contribution
+
+As co-first author, I led the computational analysis, data curation, and software
+development for a longitudinal label-free quantitative proteomics study of macrophages
+infected with three *Leishmania* species. The analysis covered quality control, orthology
+mapping, differential abundance, principal-component analysis, self-organizing maps, and
+the comparison of shared and species-specific proteome dynamics across infection stages.
+
+I developed reproducible R workflows, prepared analysis-ready datasets and figures, and
+worked with the experimental team to interpret host and parasite responses. I also built
+the interactive [Leishmania Infectome dashboard](https://butterlab.imb-mainz.de/LInfDB/)
+so that researchers can explore temporal patterns, clusters, comparisons, and orthologous
+relationships beyond the static figures in the paper.

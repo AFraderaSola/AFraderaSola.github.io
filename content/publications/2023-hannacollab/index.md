@@ -1,8 +1,5 @@
 ---
 abstract: Telomeres are nucleoprotein structures at the ends of linear chromosomes. In humans, they consist of TTAGGG repeats, which are bound by dedicated proteins such as the shelterin complex. This complex blocks unwanted DNA damage repair at telomeres, e.g. by suppressing nonhomologous end joining (NHEJ) through its subunit TRF2. Here, we describe ZNF524, a zinc finger protein that directly binds telomeric repeats with nanomolar affinity, and reveal base-specific sequence recognition by cocrystallization with telomeric DNA. ZNF524 localizes to telomeres and specifically maintains the presence of the TRF2/RAP1 subcomplex at telomeres without affecting other shelterin members. Loss of ZNF524 concomitantly results in an increase in DNA damage signaling and recombination events. Overall, ZNF524 is a direct telomere-binding protein involved in the maintenance of telomere integrity.
-author_notes:
-- Equal contribution
-- Equal contribution
 authors:
 - Hanna Braun
 - Ziyan Xu

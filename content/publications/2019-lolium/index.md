@@ -38,3 +38,15 @@ tags:
 title: Differential gene expression and gene ontologies associated with increasing water-stress in leaf and root transcriptomes of perennial ryegrass (Lolium perenne)
 ---
 
+## My contribution
+
+As first author, I led the comparative RNA-seq analysis of leaf and root responses across
+progressive water-stress conditions. I evaluated results from DESeq2, edgeR, and limma-voom
+and applied a consensus scoring strategy to identify robust differential-expression
+patterns rather than relying on a single method.
+
+I integrated the differential-expression results with gene-ontology enrichment, compared
+stage- and tissue-specific responses, prepared the visualizations, and contributed to the
+interpretation and writing of the study. The related [method-evaluation case study](/projects/rnaseq-scoring/)
+describes the reasoning behind the comparative scoring framework.
+

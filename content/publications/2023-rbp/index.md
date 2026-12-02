@@ -37,3 +37,17 @@ tags:
 title: RNA-dependent interactome allows network-based assignment of RNA-binding protein function 
 ---
 
+## My contribution
+
+As first author, I led the computational analysis of quantitative affinity-proteomics
+experiments covering 40 RNA-binding proteins. I developed network-based approaches to
+distinguish protein-protein interactions from RNA-dependent interactions, combined these
+networks with functional and pathway enrichment, and used the resulting patterns to
+propose functions for previously understudied RNA-binding proteins.
+
+I built the reproducible R workflows, produced the network visualizations, contributed to
+biological interpretation and scientific writing, and developed RINE as an interactive
+community resource. The longer [case study](/projects/rbp-interactome/) explains the
+analytical strategy, while the [RINE dashboard](https://butterlab.imb-mainz.de/RINE/)
+provides direct access to the interaction networks.
+

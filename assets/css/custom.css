@@ -629,6 +629,19 @@
   overflow-wrap: anywhere;
 }
 
+.featured-publication-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.featured-publication-card h3 a:hover,
+.featured-publication-card h3 a:focus-visible {
+  color: var(--publication-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
 .featured-publication-card p {
   margin: 0 0 1rem;
   color: color-mix(in srgb, currentColor 82%, transparent);
