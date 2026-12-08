@@ -15,12 +15,6 @@ hugoblox:
   ids:
     doi: 10.1016/j.isci.2023.106778
 featured: false
-image:
-  caption: ''
-  focal_point: ""
-  preview_only: false
-# projects:
-# - Lolium
 publication:
   name: iScience
 publication_types:
@@ -28,7 +22,6 @@ publication_types:
 peer_reviewed: true
 open_access: true
 publishDate: "2023-04-29T00:00:00Z"
-# slides: example
 summary: Comparative quantitative proteomics and orthology-guided network analysis across 11 species to identify conserved and previously unconnected DNA-repair proteins.
 tags:
 - Proteomics

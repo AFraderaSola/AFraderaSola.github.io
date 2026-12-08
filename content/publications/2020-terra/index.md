@@ -16,12 +16,6 @@ hugoblox:
   ids:
     doi: 10.1261/rna.076281.120
 featured: false
-image:
-  caption: ''
-  focal_point: ""
-  preview_only: false
-# projects:
-# - Lolium
 publication:
   name: RNA
 publication_types:
@@ -29,7 +23,6 @@ publication_types:
 peer_reviewed: true
 open_access: true
 publishDate: "2020-10-30T00:00:00Z"
-# slides: example
 summary: SILAC TERRA pulldowns were analyzed for human and murine cell lines. Enriched proteins were functionally analyzed with GO terms.
 tags:
 - Proteomics

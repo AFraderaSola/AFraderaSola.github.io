@@ -18,16 +18,6 @@ defaultContentLanguageInSubdir: false
 removePathAccents: true
 
 ############################
-## PAGE OPTIONS
-############################
-
-cascade:
-  - target:
-      path: /slides/**
-      kind: page
-    outputs: [HTML, present]
-
-############################
 ## ADVANCED
 ############################
 
@@ -43,13 +33,19 @@ footnotereturnlinkcontents: <sup>^</sup>
 ignoreFiles: [".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$"]
 disableAliases: true
 outputs:
-  home: [HTML, RSS, headers, redirects, backlinks]
+  home: [HTML, RSS, backlinks]
   section: [HTML, RSS]
 imaging:
   resampleFilter: lanczos
-  quality: 90
   anchor: smart
-  hint: picture
+  jpeg:
+    quality: 90
+  webp:
+    quality: 90
+    hint: picture
+  avif:
+    quality: 90
+    hint: picture
 timeout: 600000
 taxonomies:
   author: authors

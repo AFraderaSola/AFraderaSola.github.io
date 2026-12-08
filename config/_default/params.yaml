@@ -248,17 +248,6 @@ hugoblox:
     address_format: en-us
 
   # ────────────────────────────────────────────────────────────────────────────
-  # SECURITY
-  # Security headers and policies (requires Netlify integration)
-  # ────────────────────────────────────────────────────────────────────────────
-  security:
-    csp:
-      policy: ""
-      report_only: false
-    frame_options: allow # deny | sameorigin | allow - allow enables iframe embedding
-    permissions_policy: ""
-
-  # ────────────────────────────────────────────────────────────────────────────
   # PRIVACY
   # Privacy and compliance features
   # ────────────────────────────────────────────────────────────────────────────

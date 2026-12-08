@@ -18,12 +18,6 @@ hugoblox:
   ids:
     doi: 10.1038/s41467-021-22861-2
 featured: false
-image:
-  caption: 'Credit: Aldona - iStock'
-  focal_point: ""
-  preview_only: false
-# projects:
-# - Lolium
 publication:
   name: Nature Communications
 publication_types:
@@ -31,7 +25,6 @@ publication_types:
 peer_reviewed: true
 open_access: true
 publishDate: "2021-05-11T00:00:00Z"
-# slides: example
 summary: RNA-Seq data was analyzed to characterize two novel telomere binding proteins (TEBP-1 and TEBP-2). Differential gene expression was investigated on KO worms (against a control strain).
 tags:
 - Proteomics
